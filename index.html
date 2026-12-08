@@ -4,212 +4,137 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>브루조아 글램핑&amp;카라반 입실 안내</title>
-  <meta name="description" content="춘천 강촌 브루조아 글램핑&amp;카라반 비대면 입실 안내 · 배치도 · 주차 · 온수풀 · 바베큐 · 주변 산책로" />
+  <meta name="description" content="춘천 강촌 브루조아 글램핑&amp;카라반 입실 및 이용 안내" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="브루조아 글램핑&amp;카라반 입실 안내" />
-  <meta property="og:description" content="입실 전 꼭 확인해 주세요! 객실 배치도, 주차, 매점 셀프바, 온수풀, 주변 산책로 안내" />
   <meta property="og:url" content="https://studiobroo.github.io/bluzoa_pickle/" />
+  <meta property="og:title" content="브루조아 글램핑&amp;카라반 입실 안내" />
+  <meta property="og:description" content="입실 전 꼭 확인해 주세요. 객실 배치도, 주차, 이용 안내, 주변 산책로" />
   <meta property="og:image" content="https://studiobroo.github.io/bluzoa_pickle/images/og-logo.jpg" />
   <meta property="og:image:width" content="640" />
   <meta property="og:image:height" content="640" />
   <link rel="icon" href="images/og-logo.jpg" />
   <style>
-    :root {
-      --bg: #f8f7f4;
-      --card: #ffffff;
-      --text: #1c1e1c;
-      --muted: #646864;
-      --accent: #2c3e26;
-      --border: #e5e3dc;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #ffffff;
+      color: #37352f;
       line-height: 1.65;
-      padding-bottom: 88px;
+      font-size: 15px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 600px;
+    .page {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 28px 20px 64px;
     }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 18px;
-      margin-bottom: 18px;
-    }
-    .hero-top {
+    .title-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .hero-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
+    .title-row img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
       object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
     }
-    .hero h1 {
-      font-size: 19px;
+    h1 {
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: #111111;
     }
-    .hero p.sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .info-grid {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+    .meta {
       font-size: 14px;
-      display: grid;
-      gap: 6px;
+      color: #55534e;
+      margin-bottom: 18px;
     }
-    .info-row {
-      display: flex;
-      gap: 10px;
+    .meta a {
+      color: #37352f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .info-label {
-      color: var(--muted);
-      min-width: 56px;
-      font-weight: 600;
-      flex-shrink: 0;
+    hr {
+      border: none;
+      border-top: 1px solid #ecebe8;
+      margin: 22px 0;
     }
-    .info-row a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-    h2.sec-title {
+    h2 {
       font-size: 16px;
       font-weight: 700;
-      margin: 24px 2px 10px;
-      color: var(--accent);
-      letter-spacing: -0.01em;
+      margin: 26px 0 10px;
+      color: #111111;
     }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .layout-img {
-      width: 100%;
-      display: block;
-      cursor: zoom-in;
-    }
-    .layout-caption {
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-
     details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 9px;
-      overflow: hidden;
+      margin: 4px 0;
     }
     summary {
       list-style: none;
-      padding: 15px 16px;
-      font-size: 15px;
-      font-weight: 600;
       cursor: pointer;
+      padding: 6px 2px;
+      font-size: 15px;
+      font-weight: 500;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      gap: 8px;
       user-select: none;
+      text-decoration: underline;
+      text-decoration-color: #d3d1cb;
+      text-underline-offset: 4px;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-size: 18px;
-      color: var(--muted);
-      font-weight: 400;
-      transition: transform 0.15s ease;
-    }
-    details[open] summary::after {
-      content: "−";
-    }
-    details[open] summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .detail-body {
-      padding: 14px 16px 16px;
-      font-size: 14px;
-      color: #2c2e2c;
-    }
-    .detail-body p + p { margin-top: 10px; }
-    .detail-body ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-    .detail-body li + li { margin-top: 5px; }
-    .detail-body img {
-      width: 100%;
-      border-radius: 10px;
-      margin-top: 12px;
-      display: block;
-      border: 1px solid var(--border);
-    }
-    .q { font-weight: 700; margin-top: 12px; color: var(--accent); }
-    .q:first-child { margin-top: 0; }
-    .tag {
+    summary::before {
+      content: "▶";
+      font-size: 10px;
+      color: #787774;
       display: inline-block;
-      background: #eef2ec;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
+      transition: transform 0.12s ease;
+      flex-shrink: 0;
     }
-
-    .sticky-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 50;
+    details[open] summary::before {
+      transform: rotate(90deg);
     }
-    .sticky-inner {
-      max-width: 600px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
-    }
-    .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 13px 12px;
-      border-radius: 12px;
+    .body {
+      padding: 6px 0 14px 18px;
       font-size: 14px;
-      font-weight: 700;
+      color: #37352f;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
+    .body p + p { margin-top: 8px; }
+    .body ul { padding-left: 18px; margin-top: 4px; }
+    .body li + li { margin-top: 4px; }
+    .body img {
+      width: 100%;
+      border-radius: 4px;
+      margin-top: 10px;
+      display: block;
     }
-    .btn-sub {
-      background: #efede7;
-      color: var(--text);
-      flex: 0.65;
+    .layout-img {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      margin-top: 8px;
+      cursor: zoom-in;
     }
-
+    .caption {
+      font-size: 13px;
+      color: #787774;
+      margin-top: 8px;
+    }
+    .contact-links {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .contact-links a {
+      color: #111111;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .modal {
       display: none;
       position: fixed;
@@ -224,58 +149,50 @@
     .modal img {
       max-width: 100%;
       max-height: 92vh;
-      border-radius: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-        <img src="images/og-logo.jpg" alt="브루조아 로고" class="hero-logo" />
-        <div>
-          <h1>브루조아 글램핑&amp;카라반</h1>
-          <p class="sub">비대면 입실 · 이용 안내서</p>
-        </div>
-      </div>
-      <div class="info-grid">
-        <div class="info-row">
-          <span class="info-label">주소</span>
-          <span>강원 춘천시 남산면 오양골길 128</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">입·퇴실</span>
-          <span>입실 오후 3시 / 퇴실 오전 11시</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">안내실</span>
-          <span><a href="tel:01099778214">010-9977-8214</a> (문의는 아래 네이버 톡톡 권장)</span>
-        </div>
-      </div>
-    </section>
+  <main class="page">
+    <div class="title-row">
+      <img src="images/og-logo.jpg" alt="브루조아 로고" />
+      <h1>브루조아 입실 안내</h1>
+    </div>
 
-    <h2 class="sec-title">🗺️ 단지 배치도 · 주차 안내</h2>
-    <div class="card">
-      <img src="images/05-layout.jpg" alt="브루조아 객실 배치도" class="layout-img" onclick="openZoom(this.src)" />
-      <div class="layout-caption">
-        사진을 누르면 크게 볼 수 있어요.<br />
-        • <b>풀카라반 101~110동 / 펜션(브루·조아·사랑방)</b>: 객실 바로 옆 전용 주차<br />
-        • <b>글램핑 2~6동</b>: 숙소 입구 공용 주차장 (1동·7동은 객실 옆 주차 가능)
+    <div class="meta">
+      <p>강원특별자치도 춘천시 남산면 오양골길 128</p>
+      <p>입실 오후 3시 · 퇴실 오전 11시 · 안내실 <a href="tel:01099778214">010-9977-8214</a></p>
+      <div class="contact-links">
+        <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡 문의하기</a>
+        <a href="tel:01099778214">안내실 전화하기</a>
       </div>
     </div>
 
-    <h2 class="sec-title">📌 공통 이용 안내</h2>
+    <hr />
+
+    <h2>공통 입실 안내</h2>
 
     <details>
-      <summary>🍖 매점 &amp; 바베큐 셀프바 꿀팁 (리뷰 이벤트)</summary>
-      <div class="detail-body">
-        <span class="tag">필독 꿀팁</span>
+      <summary>자주하는 질문 FAQ</summary>
+      <div class="body">
+        <p><b>Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</b><br />
+        미리 오셔서 주차해 두시고 계곡이나 잔디 운동장에서 편하게 놀다 오후 3시에 입실하시면 됩니다. (얼리체크인은 당일 상황에 따라 달라져 010-9977-8214로 문의해 주세요)</p>
+        <p><b>Q. 일회용 칫솔·치약이나 수건이 있나요?</b><br />
+        일회용 칫솔·치약은 구비되어 있습니다. 수건은 카라반·펜션에 준비되어 있고, <b>글램핑은 수건만 따로 챙겨 오시면 됩니다.</b></p>
+        <p><b>Q. 반려견 동반 가능한가요?</b><br />
+        숙소 내 반려견 동반 입실은 어렵습니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>매점 &amp; 바베큐 셀프바 이용 꿀팁</summary>
+      <div class="body">
         <p><b>1. 리뷰 이벤트 2인 BBQ 세트 수령</b><br />
-        입실 후 <b>매점(안내실)</b>으로 내려오시면 바베큐 2인 세트를 전달해 드립니다.<br />
+        입실 후 매점(안내실)으로 내려오시면 바베큐 2인 세트를 전달해 드립니다.<br />
         (목살 250g + 숯불 닭갈비 300g + 소시지·새우·가리비·가래떡·버섯·고구마/감자 + 즉석밥 또는 육개장 2개)</p>
-        <p><b>2. 매점 밑반찬·쌈채소 무한리필 (밤 10시까지!)</b><br />
-        매점 셀프바에서 <b>상추·쌈채소·마늘·쌈장·김치·쌈무·밑반찬</b>을 밤 10시까지 무료로 리필해 드실 수 있습니다.</p>
-        <p><b>3. 바베큐·숯 추가 안내</b></p>
+        <p><b>2. 매점 밑반찬·쌈채소 무한리필 (밤 10시까지)</b><br />
+        매점 셀프바에서 상추·쌈채소·마늘·쌈장·김치·쌈무·밑반찬을 밤 10시까지 리필해서 드실 수 있습니다.</p>
+        <p><b>3. 바베큐·숯 안내</b></p>
         <ul>
           <li>카라반: 개별 테라스 실내 안방그릴 이용 (추가요금 없음)</li>
           <li>글램핑: 야외 데크 숯불 바베큐 이용</li>
@@ -285,146 +202,139 @@
     </details>
 
     <details>
-      <summary>♨️ 카라반 온수풀 · 튜브 이용 안내</summary>
-      <div class="detail-body">
+      <summary>온수풀 · 튜브 이용 안내 (카라반)</summary>
+      <div class="body">
         <ul>
-          <li><b>미온수 옵션</b>: 32℃(4만 원)는 아이들 물놀이용, 35℃(5.9만 원)는 쌀쌀한 날 어른들이 따뜻하게 들어가기 좋습니다. (미신청 시 냉수 제공)</li>
-          <li><b>수질 관리</b>: 수영장 전용 여과·살균 시스템으로 매일 정화하여 관리합니다.</li>
-          <li><b>참고</b>: 지하수를 데우는 데 24~48시간이 걸려 당일 온도 변경이나 물 교체는 어렵습니다.</li>
+          <li>미온수 32℃(4만 원)는 아이들 물놀이용, 35℃(5.9만 원)는 쌀쌀할 때 어른들이 따뜻하게 들어가기 좋습니다. (미신청 시 냉수 제공)</li>
+          <li>수영장 전용 여과·살균 시스템으로 매일 정화하여 관리합니다.</li>
+          <li>지하수를 데우는 데 24~48시간이 걸려 당일 온도 변경이나 물 교체는 어렵습니다.</li>
         </ul>
-        <img src="images/09-pool.jpg" alt="브루조아 카라반 온수풀" />
-        <img src="images/01-tube.jpg" alt="카라반 온수풀 튜브" />
+        <img src="images/09-pool.jpg" alt="카라반 온수풀" />
+        <img src="images/01-tube.jpg" alt="온수풀 튜브" />
       </div>
     </details>
 
     <details>
-      <summary>🔥 불멍 &amp; 장작 이용 안내</summary>
-      <div class="detail-body">
+      <summary>불멍 &amp; 장작 이용 안내</summary>
+      <div class="body">
         <ul>
-          <li>객실별 화로대가 준비되어 있어 불멍을 즐기실 수 있습니다.</li>
-          <li>장작은 매점에서 구매 가능하며(오로라가루 포함 불멍 세트 2만 원), <b>외부 장작 반입은 불가</b>합니다.</li>
+          <li>객실별 화로대가 준비되어 있습니다.</li>
+          <li>장작은 매점에서 구매 가능하며(오로라가루 포함 불멍 세트 2만 원), 외부 장작 반입은 불가합니다.</li>
         </ul>
         <img src="images/07-fire.jpg" alt="불멍 화로대" />
       </div>
     </details>
 
     <details>
-      <summary>❄️ 겨울철 이용 · 난방 · 수건 안내</summary>
-      <div class="detail-body">
+      <summary>겨울철 이용 및 난방 안내</summary>
+      <div class="body">
         <ul>
-          <li><b>난방</b>: 카라반은 바닥 보일러 + 온풍기, 글램핑은 바닥 난방 + 온풍기 + 난로가 모두 구비되어 있습니다.</li>
-          <li><b>수건</b>: 카라반·펜션에는 수건이 구비되어 있고, <b>글램핑은 수건만 따로 챙겨 오시면 됩니다.</b></li>
-          <li><b>비품</b>: 일회용 칫솔·치약은 모든 객실에 구비되어 있습니다.</li>
+          <li>카라반: 바닥 보일러 + 온풍기 구비</li>
+          <li>글램핑: 바닥 난방 + 온풍기 + 난로 구비 (수건만 개별 지참)</li>
         </ul>
-        <img src="images/03-winter.jpg" alt="브루조아 겨울 풍경" />
+        <img src="images/03-winter.jpg" alt="브루조아 겨울" />
       </div>
     </details>
 
     <details>
-      <summary>🎣 낚시터 · 계곡 이용 안내</summary>
-      <div class="detail-body">
+      <summary>낚시터 · 계곡 이용 안내</summary>
+      <div class="body">
         <ul>
-          <li><b>계곡</b>: 숙소 바로 앞 맑은 계곡에서 여름철 물놀이를 즐기실 수 있습니다.</li>
-          <li><b>낚시터</b>: 카약·패들보드는 무료 이용 가능하며, <b>낚시대는 1만 원에 대여</b>해 드립니다. (입실 시 안내실 문의)</li>
+          <li>계곡: 숙소 바로 앞 계곡에서 여름철 물놀이를 즐기실 수 있습니다.</li>
+          <li>낚시터: 카약·패들보드는 무료 이용 가능하며, 낚시대는 1만 원에 대여해 드립니다. (안내실 문의)</li>
         </ul>
         <img src="images/04-fishing.jpg" alt="브루조아 낚시터" />
-        <img src="images/02-valley.jpg" alt="브루조아 앞 계곡" />
+        <img src="images/02-valley.jpg" alt="브루조아 계곡" />
       </div>
     </details>
 
     <details>
-      <summary>🍽️ 야외 계곡 식당 메뉴판 (봄~가을 예약제)</summary>
-      <div class="detail-body">
-        <p>야외 계곡 식당은 봄~가을 시즌 100% 예약제로 운영됩니다. (동절기 휴무 / 단체 식사·문의 010-9977-8214)</p>
-        <img src="images/06-menu.jpg" alt="야외 계곡 식당 바베큐 메뉴판" onclick="openZoom(this.src)" />
+      <summary>야외 계곡 식당 가격표 (봄~가을 예약제)</summary>
+      <div class="body">
+        <p>야외 계곡 식당은 봄~가을 시즌 100% 예약제로 운영됩니다. (동절기 휴무 / 문의 010-9977-8214)</p>
+        <img src="images/06-menu.jpg" alt="식당 가격표" onclick="openZoom(this.src)" />
       </div>
     </details>
 
     <details>
-      <summary>🛒 마트 · 배달 · 역 픽업 · 레저 50% 할인</summary>
-      <div class="detail-body">
+      <summary>장보기 · 배달 · 픽업 · 레저 50% 할인</summary>
+      <div class="body">
         <ul>
-          <li><b>마트</b>: 남산면 하나로마트(차로 약 10분). 코펠·식기·기본 쌈채소는 구비돼 있어 고기와 드실 것만 사 오시면 됩니다.</li>
-          <li><b>배달</b>: 또래오래, 맘스터치 배달 가능</li>
-          <li><b>픽업/픽드롭</b>: 백양리역·강촌역 무료 픽업 (입실 오후 8시까지 / 퇴실 오전 11시, 010-9977-8214 사전 연락)</li>
-          <li><b>강촌관광레저 50% 할인</b>: 투숙객 리뷰 작성 시 카트(2만→1만)·ATV(2.5만→1.25만)·서바이벌 50% 할인 (현금 기준, 안내실 문의)</li>
+          <li>마트: 남산면 하나로마트 (차로 약 10분)</li>
+          <li>배달: 또래오래, 맘스터치 배달 가능</li>
+          <li>픽업/픽드롭: 백양리역·강촌역 무료 픽업 (입실 오후 8시까지 / 퇴실 오전 11시, 010-9977-8214 사전 연락)</li>
+          <li>강촌관광레저 50% 할인: 리뷰 작성 시 카트(2만→1만)·ATV(2.5만→1.25만)·서바이벌 50% 할인 (현금 기준, 안내실 문의)</li>
+        </ul>
+      </div>
+    </details>
+
+    <h2>객실별 안내</h2>
+
+    <details>
+      <summary>풀카라반 101동 ~ 110동</summary>
+      <div class="body">
+        <ul>
+          <li>인원: 기준 2인 / 최대 5인</li>
+          <li>구성: 독채, 개별 온수풀, 실내 안방그릴 식사공간, 화로대</li>
+          <li>비품: 수건, 일회용 칫솔·치약, 식기류 구비</li>
+          <li>주차: 각 동 바로 옆 전용 주차 (1대)</li>
         </ul>
       </div>
     </details>
 
     <details>
-      <summary>📄 자주하는 질문 FAQ</summary>
-      <div class="detail-body">
-        <p class="q">Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</p>
-        <p>미리 오셔서 주차해 두시고 계곡이나 잔디 운동장에서 편하게 놀다 3시에 입실하시면 됩니다. (얼리체크인은 당일 상황에 따라 달라져 안내실 전화 문의 부탁드려요)</p>
-        <p class="q">Q. 반려견 동반 가능한가요?</p>
-        <p>죄송하지만 숙소 내 반려견 동반 입실은 어렵습니다.</p>
-      </div>
-    </details>
-
-    <h2 class="sec-title">🏡 객실별 안내</h2>
-
-    <details>
-      <summary>🚐 풀카라반 101동 ~ 110동</summary>
-      <div class="detail-body">
+      <summary>브루방 · 조아방 · 사랑방 (자쿠지 펜션)</summary>
+      <div class="body">
         <ul>
-          <li><b>인원</b>: 기준 2인 / 최대 5인</li>
-          <li><b>구성</b>: 독채, 개별 온수풀, 실내 안방그릴 식사공간, 화로대</li>
-          <li><b>비품</b>: 수건, 일회용 칫솔·치약, 식기류 구비</li>
-          <li><b>주차</b>: 각 동 바로 옆 전용 주차 (1대)</li>
+          <li>브루방: 기준 4인 / 최대 8인 (침실 2, 침대 2, 욕실 2, 대형 실내 자쿠지)</li>
+          <li>조아방 · 사랑방: 각 기준 2인 / 최대 4인 (침실 1, 침대 1, 욕실 1, 실내 자쿠지)</li>
+          <li>조아 사랑방(분리형): 기준 4인 / 최대 8인 (두 방 함께 이용, 자쿠지 2·욕실 2)</li>
+          <li>비품 &amp; 주차: 수건·칫솔·치약 구비, 객실 바로 옆 주차</li>
         </ul>
       </div>
     </details>
 
     <details>
-      <summary>🏠 브루방 · 조아방 · 사랑방 (자쿠지 펜션)</summary>
-      <div class="detail-body">
+      <summary>글램핑 1동 ~ 7동</summary>
+      <div class="body">
         <ul>
-          <li><b>브루방</b>: 기준 4인 / 최대 8인 (침실 2, 침대 2, 욕실 2, 대형 실내 자쿠지)</li>
-          <li><b>조아방 · 사랑방</b>: 각 기준 2인 / 최대 4인 (침실 1, 침대 1, 욕실 1, 실내 자쿠지)</li>
-          <li><b>조아 사랑방 (분리형)</b>: 기준 4인 / 최대 8인 (두 방 함께 이용, 자쿠지 2·욕실 2)</li>
-          <li><b>비품 &amp; 주차</b>: 수건·칫솔·치약 구비, 객실 바로 옆 주차</li>
+          <li>인원: 기준 2인 / 최대 6인</li>
+          <li>구성: 더블 침대 2, 개별 야외 바베큐 데크, 바닥 난방+온풍기+난로</li>
+          <li>공용 시설: 공용 화장실·샤워실(탁구장 옆)</li>
+          <li>참고: 수건 개별 지참 / 2~6동은 입구 공용 주차장, 1·7동은 객실 옆 주차</li>
         </ul>
       </div>
     </details>
+
+    <h2>주변 산책로 &amp; 관광지</h2>
 
     <details>
-      <summary>⛺ 글램핑 1동 ~ 7동</summary>
-      <div class="detail-body">
+      <summary>오양사 방향 산책로 &amp; 강촌 나들이</summary>
+      <div class="body">
+        <p><b>숙소 앞 산책로 (오양골길 · 오양사 방향)</b><br />
+        숙소 앞 오양골길을 따라 오양사 방향으로 걸으시면 차 소음 없이 한적한 숲길과 꽃길을 산책하기 좋습니다.</p>
         <ul>
-          <li><b>인원</b>: 기준 2인 / 최대 6인</li>
-          <li><b>구성</b>: 더블 침대 2, 개별 야외 바베큐 데크, 바닥 난방+온풍기+난로</li>
-          <li><b>공용 시설</b>: 공용 화장실·샤워실(탁구장 옆) 이용</li>
-          <li><b>참고</b>: <b>수건은 개별 지참</b> 부탁드립니다. (2~6동은 입구 공용 주차장, 1·7동은 객실 옆 주차)</li>
+          <li>옛 백양리역(폐역) &amp; 봄내길 5코스: 북한강변 트레킹 코스</li>
+          <li>강촌 출렁다리 &amp; 물깨말정원: 강촌천 출렁다리와 기찻길 산책 공원</li>
+          <li>구곡폭포: 가볍게 오르기 좋은 계곡·폭포</li>
+          <li>엘리시안 강촌: 겨울 스키·눈썰매 이용 시 가까운 위치</li>
         </ul>
+        <img src="images/08-walk.jpg" alt="산책로" />
       </div>
     </details>
 
-    <h2 class="sec-title">🌲 주변 산책로 &amp; 관광지</h2>
+    <h2>배치도 · 주차 안내</h2>
+    <img src="images/05-layout.jpg" alt="브루조아 배치도" class="layout-img" onclick="openZoom(this.src)" />
+    <p class="caption">
+      사진을 누르면 크게 볼 수 있어요.<br />
+      풀카라반·펜션은 객실 바로 옆 주차, 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요. (1·7동은 객실 옆 주차 가능)
+    </p>
 
-    <details open>
-      <summary>🚶‍♂️ 오양사 방향 산책로 &amp; 강촌 나들이</summary>
-      <div class="detail-body">
-        <p><b>1. 숙소 앞 산책로 (오양골길 · 오양사 방향)</b><br />
-        숙소 바로 앞 오양골길을 따라 오양사 방향으로 걸으시면 차 소음 없이 한적한 숲길과 꽃길을 따라 가볍게 산책하기 좋습니다.</p>
-        <p><b>2. 가까운 강촌 명소</b></p>
-        <ul>
-          <li><b>옛 백양리역(폐역) &amp; 봄내길 5코스</b>: 북한강변 따라 걷기 좋은 트레킹 코스</li>
-          <li><b>강촌 출렁다리 &amp; 물깨말정원</b>: 강촌천 출렁다리와 기찻길 산책 공원</li>
-          <li><b>구곡폭포</b>: 가볍게 오르기 좋은 강촌 대표 계곡·폭포</li>
-          <li><b>엘리시안 강촌</b>: 겨울 스키·눈썰매 이용 시 가까운 위치</li>
-        </ul>
-        <img src="images/08-walk.jpg" alt="브루조아 앞 산책로" />
-      </div>
-    </details>
-  </div>
-
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <a href="tel:01099778214" class="btn btn-sub">📞 전화 문의</a>
-      <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener" class="btn btn-primary">💬 네이버 톡톡 문의하기</a>
-    </div>
-  </div>
+    <hr />
+    <p class="caption">
+      문의사항은 <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener" style="color:#37352f;">네이버 톡톡</a> 또는 <a href="tel:01099778214" style="color:#37352f;">010-9977-8214</a>로 편하게 연락 주세요.
+    </p>
+  </main>
 
   <div class="modal" id="zoomModal" onclick="this.classList.remove('open')">
     <img id="zoomImg" src="" alt="확대 보기" />
