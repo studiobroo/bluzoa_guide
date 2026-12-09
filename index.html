@@ -110,11 +110,6 @@
       letter-spacing: -0.025em;
       color: var(--ink);
     }
-    .info-row dd span {
-      color: var(--faint);
-      font-weight: 400;
-      padding: 0 2px;
-    }
 
     /* ── buttons ── */
     .actions {
@@ -238,20 +233,7 @@
       color: var(--muted);
     }
     .body ul { list-style: none; }
-    .body li {
-      position: relative;
-      padding-left: 12px;
-    }
-    .body li + li { margin-top: 6px; }
-    .body li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.82em;
-      width: 5px;
-      height: 1px;
-      background: #c6c7cc;
-    }
+    .body li + li { margin-top: 8px; }
 
     .qa > b {
       display: block;
@@ -369,7 +351,11 @@
       </div>
       <div class="info-row">
         <dt>입실</dt>
-        <dd>오후 3시 <span>·</span> 퇴실 오전 11시</dd>
+        <dd>오후 3시</dd>
+      </div>
+      <div class="info-row">
+        <dt>퇴실</dt>
+        <dd>오전 11시</dd>
       </div>
       <div class="info-row">
         <dt>안내실</dt>
@@ -580,7 +566,8 @@
       </div>
       <p class="foot">
         브루조아 글램핑&amp;카라반<br />
-        강원특별자치도 춘천시 남산면 오양골길 128 · 입실 오후 3시 · 퇴실 오전 11시
+        강원특별자치도 춘천시 남산면 오양골길 128<br />
+        입실 오후 3시, 퇴실 오전 11시
       </p>
     </section>
   </main>
