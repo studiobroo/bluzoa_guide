@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>브루조아 비대면 입실 안내</title>
-  <meta name="description" content="춘천 강촌 브루조아 글램핑&amp;카라반 비대면 입실 및 이용 안내" />
+  <title>브루조아 입실 안내</title>
+  <meta name="description" content="춘천 강촌 브루조아 글램핑&amp;카라반 입실 및 이용 안내" />
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://studiobroo.github.io/bluzoa_pickle/" />
-  <meta property="og:title" content="브루조아 비대면 입실 안내" />
-  <meta property="og:description" content="입실 전 꼭 확인해 주세요. 객실 배치도, 주차, 이용 안내, 주변 산책로" />
+  <meta property="og:title" content="브루조아 입실 안내" />
+  <meta property="og:description" content="입실 전 꼭 확인해 주세요. 도착 후 입실 순서, 객실 배치도, 주차, 이용 안내, 주변 산책로" />
   <meta property="og:image" content="https://studiobroo.github.io/bluzoa_pickle/images/og-logo.jpg" />
   <meta property="og:image:width" content="640" />
   <meta property="og:image:height" content="640" />
@@ -78,6 +78,13 @@
       font-weight: 700;
       letter-spacing: -0.04em;
       color: var(--ink);
+    }
+    .lead {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.9;
+      letter-spacing: -0.02em;
+      color: var(--body);
     }
     .brief {
       margin-top: 18px;
@@ -200,8 +207,6 @@
       color: var(--muted);
     }
     .nw { white-space: nowrap; }
-    .body ul { list-style: none; }
-    .body li + li { margin-top: 8px; }
 
     .qa > b {
       display: block;
@@ -305,7 +310,9 @@
       <span>브루조아 글램핑&amp;카라반</span>
     </div>
 
-    <h1>🏡 브루조아 비대면 입실 안내</h1>
+    <h1>🏡 브루조아 입실 안내</h1>
+
+    <p class="lead">안녕하세요, 브루조아 글램핑&amp;카라반입니다.<br />도착하시면 안내실(매점)에서 체크인하신 뒤 객실로 들어가시면 됩니다. 처음 오시는 분도 그대로 따라오시면 되도록 입실 순서부터 차근히 정리해 두었습니다.</p>
 
     <div class="brief">
       <p><b>입실</b>오후 3시</p>
@@ -319,16 +326,33 @@
     <section class="sec">
       <h2><span class="ico">📌</span>공통 입실 안내</h2>
 
+      <details open>
+        <summary><span class="ico">🚪</span><span class="label">도착 후 입실 순서</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p class="item-t">1. 먼저 주차해 주세요</p>
+          <p>도착하시면 차부터 편하게 세워 주세요. 풀카라반과 펜션(브루방, 조아방, 사랑방)은 객실 바로 옆에 주차하실 수 있고, 글램핑 2~6동은 입구 공용 주차장을 이용해 주시면 됩니다. 글램핑 1동과 7동은 객실 옆에 주차하실 수 있습니다.</p>
+
+          <p class="item-t">2. 안내실(매점)에서 체크인</p>
+          <p>입실 시간인 오후 3시에 맞춰 안내실(매점)에 들러 체크인해 주세요. 인원이 바뀌어 현장 결제가 필요한 경우도, 바베큐 쿠폰과 리뷰 작성 세트 수령, 낚시대 대여, 불멍 장작 구매도 안내실에서 함께 도와드립니다.</p>
+
+          <p class="item-t">3. 조금 일찍 도착하셨다면</p>
+          <p>오후 3시 이전에 도착하시면 차를 미리 세워 두시고 계곡이나 잔디 운동장에서 편하게 시간을 보내시다가 입실하시면 됩니다. 얼리체크인은 당일 상황에 따라 달라지니 <span class="nw">010-9977-8214</span>로 미리 문의해 주세요.</p>
+
+          <p class="item-t">4. 퇴실은 오전 11시</p>
+          <p>퇴실 시간은 오전 11시입니다. 퇴실 전 궁금한 점이 있으시면 안내실로 편하게 연락 주세요.</p>
+        </div>
+      </details>
+
       <details>
         <summary><span class="ico">📄</span><span class="label">자주하는 질문 FAQ</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p class="qa"><b>Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</b><span>미리 오셔서 주차해 두시고 계곡이나 잔디 운동장에서 편하게 놀다 <strong>오후 3시</strong>에 입실하시면 됩니다. (얼리체크인은 당일 상황에 따라 달라져 <span class="nw">010-9977-8214</span>로 문의해 주세요)</span></p>
-          <p class="qa"><b>Q. 일회용 칫솔·치약이나 수건이 있나요?</b><span>일회용 칫솔·치약은 구비되어 있습니다. 수건은 카라반·펜션에 준비되어 있고, <strong>글램핑은 수건만 따로 챙겨 오시면 됩니다.</strong></span></p>
+          <p class="qa"><b>Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</b><span>미리 오셔서 주차해 두시고 계곡이나 잔디 운동장에서 편하게 시간을 보내시다가 <strong>오후 3시</strong>에 입실하시면 됩니다. 얼리체크인은 당일 상황에 따라 달라지니 <span class="nw">010-9977-8214</span>로 문의해 주세요.</span></p>
+          <p class="qa"><b>Q. 일회용 칫솔과 치약, 수건이 있나요?</b><span>일회용 칫솔과 치약은 구비되어 있습니다. 수건은 카라반과 펜션에 준비되어 있고, <strong>글램핑은 수건만 따로 챙겨 오시면 됩니다.</strong></span></p>
           <p class="qa"><b>Q. 식기류는 준비되어 있나요?</b><span>객실마다 코펠과 기본 식기류가 모두 구비되어 있습니다.</span></p>
-          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월 이상부터 추가요금이 붙습니다. <strong>카라반·펜션 1인 2만 원, 글램핑 1인 1만 원</strong>이고 현장에서 결제합니다. 최대 인원 안에서 1~2명 변동은 입실 당일 안내실에 말씀해 주세요. 직계가족으로 정원을 넘으시는 경우는 <span class="nw">010-9977-8214</span>로 미리 문의해 주세요.</span></p>
+          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월 이상부터 추가요금이 붙습니다. <strong>카라반과 펜션은 1인 2만 원, 글램핑은 1인 1만 원</strong>이며 현장에서 결제해 주시면 됩니다. 최대 인원 안에서 1~2명 변동은 입실 당일 안내실에 말씀해 주시고, 직계가족으로 정원을 넘으시는 경우에는 <span class="nw">010-9977-8214</span>로 미리 문의해 주세요.</span></p>
           <p class="qa"><b>Q. 입실 당일 택배나 장보기를 미리 보내도 되나요?</b><span>입실하는 날 도착하도록 주문하시면 안내실에서 받아 보관해 드립니다. 주소는 강원특별자치도 춘천시 남산면 오양골길 128 브루조아입니다.</span></p>
-          <p class="qa"><b>Q. 미성년자만 숙박할 수 있나요?</b><span>동성끼리만 이용할 수 있고 혼성은 어렵습니다. 투숙하는 분 전원의 숙박동의서와 가족관계증명서를 지참하시고, 예약 전에 <span class="nw">010-9977-8214</span>로 먼저 연락해 주세요.</span></p>
-          <p class="qa"><b>Q. 반려견 동반 가능한가요?</b><span>숙소 내 반려견 동반 입실은 어렵습니다.</span></p>
+          <p class="qa"><b>Q. 미성년자만 숙박할 수 있나요?</b><span>동성끼리만 이용 가능하며 혼성 숙박은 불가합니다. 투숙하시는 분 전원의 숙박동의서와 가족관계증명서를 지참해 주시고, 예약 전에 <span class="nw">010-9977-8214</span>로 먼저 연락해 주세요.</span></p>
+          <p class="qa"><b>Q. 반려견 동반 가능한가요?</b><span>반려견 동반 입실은 불가한 점 양해 부탁드립니다.</span></p>
         </div>
       </details>
 
@@ -337,35 +361,25 @@
         <div class="body">
           <p class="item-t">BBQ 2인 세트</p>
           <p>입실 후 매점(안내실)으로 내려오시면 전달해 드립니다. 리뷰를 작성하시거나 바베큐 쿠폰을 쓰시면 2인 세트와 처음 숯불 셋팅이 <strong>추가요금 없이</strong> 나갑니다.</p>
-          <p class="note">목살 250g · 숯불 닭갈비 300g · 소시지 · 새우 2 · 가리비 2 · 가래떡 · 버섯 · 고구마 또는 감자 · 즉석밥 2 또는 육개장 2(택 1)</p>
+          <p class="note">목살 250g, 숯불 닭갈비 300g, 소시지, 새우 2개, 가리비 2개, 가래떡, 버섯, 고구마 또는 감자, 즉석밥 2개 또는 육개장 2개 중 택 1</p>
           <p>3인 이상이시거나 음식 추가가 필요하시면 <span class="nw">010-9977-8214</span>로 미리 문자나 전화 주세요.</p>
           <p class="item-t">숯불과 그릴</p>
           <p>글램핑은 야외 데크 숯불, 카라반은 수영장 옆 실내 안방그릴에서 드시면 됩니다.</p>
-          <ul>
-            <li>식사 중 숯 추가(1kg)는 <strong>1만 원</strong>입니다.</li>
-            <li>연박으로 다음 날 새 숯을 요청하시면 <strong>2만 원</strong>입니다.</li>
-            <li>비가 오는 날에도 글램핑 데크는 가림막이 있어 이용할 수 있습니다. 카라반은 실내 안방그릴에서 드시면 됩니다.</li>
-          </ul>
+          <p>식사 중 숯을 추가하시면 1kg에 <strong>1만 원</strong>이고, 연박으로 다음 날 새 숯을 요청하시면 <strong>2만 원</strong>입니다. 비가 오는 날에도 글램핑 데크는 가림막이 있어 이용하실 수 있으며, 카라반은 실내 안방그릴에서 편하게 드시면 됩니다.</p>
           <p class="item-t">외부 음식 반입</p>
-          <p>바베큐 세트를 받으셔도 나머지 고기·음식·간식·주류는 자유롭게 사 오셔도 됩니다. 야외 계곡 식당을 이용하실 때만 <strong>외부 음식 반입이 안 됩니다</strong>.</p>
+          <p>바베큐 세트를 받으셔도 나머지 고기와 음식, 간식, 주류는 자유롭게 사 오셔도 됩니다. 다만 야외 계곡 식당을 이용하실 때는 외부 음식 반입이 불가합니다.</p>
           <p class="item-t">매점 셀프바와 주류</p>
-          <ul>
-            <li>김치·쌈장·쌈채소(상추)는 매점 셀프바에서 밤 10시까지 무한리필입니다.</li>
-            <li>고추·깻잎·쌈무·마늘은 당일 상황에 따라 달라, 필요하시면 챙겨 오시는 편이 좋습니다.</li>
-            <li>매점 주류는 소주·맥주·무알콜맥주만 있어, 다른 주류나 음료는 미리 사 오시는 편이 좋습니다.</li>
-          </ul>
+          <p>김치와 쌈장, 쌈채소(상추)는 매점 셀프바에서 밤 10시까지 무한리필로 가져다 드실 수 있습니다. 고추와 깻잎, 쌈무, 마늘은 당일 상황에 따라 준비가 달라지니 필요하시면 챙겨 오시는 편이 좋습니다. 매점 주류는 소주와 맥주, 무알콜맥주만 있어 다른 주류나 음료는 미리 사 오시길 권해 드립니다.</p>
         </div>
       </details>
 
       <details>
         <summary><span class="ico">🏊</span><span class="label">온수풀 &amp; 튜브 이용 안내 (카라반)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>미온수 <strong>32℃(4만 원)</strong>는 아이들 물놀이용, <strong>35℃(5.9만 원)</strong>는 쌀쌀할 때 어른들이 따뜻하게 들어가기 좋습니다. (미신청 시 냉수 제공)</li>
-            <li>수영장 전용 여과·살균 시스템으로 매일 정화하여 관리합니다.</li>
-            <li>지하수를 데우는 데 <strong>24~48시간</strong>이 걸려 당일 온도 변경이나 물 교체는 어렵습니다.</li>
-            <li><strong>튜브 대여는 하지 않습니다.</strong> 필요하시면 개별로 챙겨 주세요. 초등 저학년 아이들은 튜브 없이도 이용할 수 있는 수심입니다.</li>
-          </ul>
+          <p>미온수 <strong>32℃(4만 원)</strong>는 아이들 물놀이에 좋고, <strong>35℃(5.9만 원)</strong>는 쌀쌀할 때 어른들이 따뜻하게 들어가시기 좋습니다. 신청하지 않으시면 냉수로 제공됩니다.</p>
+          <p>수영장 전용 여과와 살균 시스템으로 매일 정화하며 관리하고 있습니다.</p>
+          <p>지하수를 데우는 데 <strong>24~48시간</strong>이 걸려 당일 온도 변경이나 물 교체는 불가한 점 양해 부탁드립니다.</p>
+          <p><strong>튜브 대여는 불가하여, 필요하시면 개별로 지참해 주세요.</strong> 초등 저학년 아이들은 튜브 없이도 이용하실 수 있는 수심입니다.</p>
           <img class="ph" src="images/09-pool.jpg" alt="카라반 온수풀" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/01-tube.jpg" alt="온수풀 튜브" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
@@ -374,10 +388,7 @@
       <details>
         <summary><span class="ico">🔥</span><span class="label">불멍 &amp; 장작 이용 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>객실별 화로대가 준비되어 있습니다. 개인 화로대를 챙겨 오셔도 됩니다.</li>
-            <li>장작은 매점에서 구매하실 수 있습니다(<strong>오로라가루 포함 불멍 세트 2만 원</strong>). <strong>외부 장작 반입은 안 됩니다</strong>.</li>
-          </ul>
+          <p>객실별로 화로대가 준비되어 있고, 개인 화로대를 챙겨 오셔도 됩니다. 장작은 매점에서 구매하실 수 있으며(<strong>오로라가루 포함 불멍 세트 2만 원</strong>), 안전상의 이유로 외부 장작 반입은 불가합니다.</p>
           <img class="ph" src="images/07-fire.jpg" alt="불멍 화로대" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
@@ -385,10 +396,10 @@
       <details>
         <summary><span class="ico">🌡️</span><span class="label">겨울철 이용 및 난방 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>카라반: 바닥 보일러 + 온풍기 구비</li>
-            <li>글램핑: 바닥 난방 + 온풍기 + 난로 구비 (<strong>수건만 개별 지참</strong>)</li>
-          </ul>
+          <p class="item-t">카라반</p>
+          <p>바닥 보일러와 온풍기가 구비되어 있습니다.</p>
+          <p class="item-t">글램핑</p>
+          <p>바닥 난방과 온풍기, 난로까지 준비되어 있어 겨울에도 따뜻하게 지내실 수 있습니다. 수건만 개별로 챙겨 주세요.</p>
           <img class="ph" src="images/03-winter.jpg" alt="브루조아 겨울" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
@@ -396,10 +407,10 @@
       <details>
         <summary><span class="ico">🎣</span><span class="label">낚시터 &amp; 계곡 이용 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>계곡: 숙소 바로 앞 계곡에서 여름철 물놀이를 즐기실 수 있습니다.</li>
-            <li>낚시터: 카약·패들보드는 무료 이용 가능하며, 낚시대는 1만 원에 대여해 드립니다. (안내실 문의)</li>
-          </ul>
+          <p class="item-t">계곡</p>
+          <p>숙소 바로 앞 계곡에서 여름철 물놀이를 즐기실 수 있습니다.</p>
+          <p class="item-t">낚시터</p>
+          <p>카약과 패들보드는 무료로 이용하실 수 있고, 낚시대는 1만 원에 대여해 드립니다. 안내실로 말씀해 주세요.</p>
           <img class="ph" src="images/04-fishing.jpg" alt="브루조아 낚시터" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/02-valley.jpg" alt="브루조아 계곡" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
@@ -416,12 +427,14 @@
       <details>
         <summary><span class="ico">🛒</span><span class="label">장보기, 배달, 픽업 &amp; 레저 50% 할인</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>마트: 남산면 하나로마트 (차로 약 10분)</li>
-            <li>배달: 또래오래, 맘스터치 배달 가능</li>
-            <li>픽업/픽드롭: 백양리역·강촌역 무료 픽업 (입실 <strong>오후 8시까지</strong> / 퇴실 오전 11시, <span class="nw">010-9977-8214</span> 사전 연락)</li>
-            <li>강촌관광레저 50% 할인: 리뷰 작성 시 <strong>카트(2만→1만)·ATV(2.5만→1.25만)·서바이벌 50% 할인</strong> (현금 기준, 안내실 문의)</li>
-          </ul>
+          <p class="item-t">장보기</p>
+          <p>남산면 하나로마트까지 차로 약 10분 거리입니다. 코펠과 기본 식기류는 객실에 준비되어 있으니 고기와 드실 것만 챙겨 오시면 됩니다.</p>
+          <p class="item-t">배달</p>
+          <p>또래오래와 맘스터치에서 배달 주문이 가능합니다.</p>
+          <p class="item-t">역 픽업과 픽드롭</p>
+          <p>백양리역과 강촌역에서 무료 픽업을 도와드립니다. 입실 픽업은 <strong>오후 8시까지</strong>, 퇴실 픽드롭은 오전 11시까지이며 <span class="nw">010-9977-8214</span>로 미리 연락 주세요.</p>
+          <p class="item-t">강촌관광레저 50% 할인</p>
+          <p>리뷰를 작성해 주시면 강촌관광레저를 50% 할인가로 이용하실 수 있습니다. 카트는 2만 원에서 <strong>1만 원</strong>, ATV는 2.5만 원에서 <strong>1.25만 원</strong>, 서바이벌도 50% 할인되며 현금 기준입니다. 자세한 내용은 안내실에 문의해 주세요.</p>
         </div>
       </details>
     </section>
@@ -432,36 +445,36 @@
       <details>
         <summary><span class="ico">🚐</span><span class="label">신축 풀카라반 (101~110동)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>인원: 기준 2인 / 최대 5인</li>
-            <li>구성: 독채, 개별 온수풀, 실내 안방그릴 식사공간, 화로대</li>
-            <li>비품: 수건, 일회용 칫솔·치약, 식기류 구비</li>
-            <li>주차: 각 동 바로 옆 전용 주차 (1대)</li>
-          </ul>
+          <p class="item-t">인원과 구성</p>
+          <p>기준 2인, 최대 5인이며 독채로 운영됩니다. 객실마다 개별 온수풀과 실내 안방그릴 식사 공간, 화로대가 준비되어 있습니다.</p>
+          <p class="item-t">비품과 주차</p>
+          <p>수건과 일회용 칫솔, 치약, 식기류가 구비되어 있고 각 동 바로 옆에 전용 주차 공간(1대)이 있습니다.</p>
         </div>
       </details>
 
       <details>
         <summary><span class="ico">🏠</span><span class="label">브루방, 조아방, 사랑방 (자쿠지 펜션)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>브루방: 기준 4인 / 최대 8인 (침실 2, 침대 2, 욕실 2, 대형 실내 자쿠지)</li>
-            <li>조아방 · 사랑방: 각 기준 2인 / 최대 4인 (침실 1, 침대 1, 욕실 1, 실내 자쿠지)</li>
-            <li>조아 사랑방(분리형): 기준 4인 / 최대 8인 (두 방 함께 이용, 자쿠지 2·욕실 2)</li>
-            <li>비품 &amp; 주차: 수건·칫솔·치약 구비, 객실 바로 옆 주차</li>
-          </ul>
+          <p class="item-t">브루방</p>
+          <p>기준 4인, 최대 8인입니다. 침실 2, 침대 2, 욕실 2에 대형 실내 자쿠지가 있습니다.</p>
+          <p class="item-t">조아방과 사랑방</p>
+          <p>각 기준 2인, 최대 4인입니다. 침실 1, 침대 1, 욕실 1에 실내 자쿠지가 있습니다.</p>
+          <p class="item-t">조아 사랑방</p>
+          <p>두 방을 함께 쓰시는 분리형으로 기준 4인, 최대 8인이며 자쿠지와 욕실이 각각 2개씩입니다.</p>
+          <p class="item-t">비품과 주차</p>
+          <p>수건과 칫솔, 치약, 식기류가 구비되어 있고 객실 바로 옆에 주차하실 수 있습니다.</p>
         </div>
       </details>
 
       <details>
         <summary><span class="ico">⛺</span><span class="label">감성 글램핑 (1~7번)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <ul>
-            <li>인원: 기준 2인 / 최대 6인</li>
-            <li>구성: 더블 침대 2, 개별 야외 바베큐 데크, 바닥 난방+온풍기+난로</li>
-            <li>공용 시설: 공용 화장실·샤워실(탁구장 옆)</li>
-            <li>참고: 수건 개별 지참 / 2~6동은 입구 공용 주차장, 1·7동은 객실 옆 주차</li>
-          </ul>
+          <p class="item-t">인원과 구성</p>
+          <p>기준 2인, 최대 6인입니다. 더블 침대 2개와 개별 야외 바베큐 데크가 있고, 바닥 난방과 온풍기, 난로가 준비되어 있습니다.</p>
+          <p class="item-t">공용 시설</p>
+          <p>공용 화장실과 샤워실은 탁구장 옆에 있습니다.</p>
+          <p class="item-t">주차와 준비물</p>
+          <p>2~6동은 입구 공용 주차장을 이용해 주시고, 1동과 7동은 객실 옆에 주차하실 수 있습니다. 수건은 개별로 챙겨 주세요.</p>
         </div>
       </details>
     </section>
@@ -472,14 +485,10 @@
       <details>
         <summary><span class="ico">🥾</span><span class="label">오양사 방향 산책로 &amp; 강촌 나들이</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p class="item-t">숙소 앞 산책로 (오양골길 · 오양사 방향)</p>
+          <p class="item-t">숙소 앞 산책로 (오양골길, 오양사 방향)</p>
           <p>숙소 앞 오양골길을 따라 오양사 방향으로 걸으시면 차 소음 없이 한적한 숲길과 꽃길을 산책하기 좋습니다.</p>
-          <ul>
-            <li>옛 백양리역(폐역) &amp; 봄내길 5코스: 북한강변 트레킹 코스</li>
-            <li>강촌 출렁다리 &amp; 물깨말정원: 강촌천 출렁다리와 기찻길 산책 공원</li>
-            <li>구곡폭포: 가볍게 오르기 좋은 계곡·폭포</li>
-            <li>엘리시안 강촌: 겨울 스키·눈썰매 이용 시 가까운 위치</li>
-          </ul>
+          <p class="item-t">강촌 나들이</p>
+          <p>옛 백양리역과 봄내길 5코스는 북한강변을 따라 걷는 트레킹 코스로 차로 5~10분 거리입니다. 강촌 출렁다리와 물깨말정원은 기찻길을 따라 걷는 산책 공원이고, 구곡폭포는 가볍게 오르기 좋습니다. 겨울에는 엘리시안 강촌에서 스키와 눈썰매를 즐기실 수 있습니다.</p>
           <img class="ph" src="images/08-walk.jpg" alt="산책로" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
@@ -490,7 +499,7 @@
           <p>사진을 누르면 크게 볼 수 있어요.</p>
           <img class="layout-img" src="images/05-layout.jpg" alt="브루조아 배치도" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <p class="caption">
-            풀카라반·펜션은 객실 바로 옆 주차, 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요. (1·7동은 객실 옆 주차 가능)
+            풀카라반과 펜션은 객실 바로 옆에 주차해 주시고, 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요. 1동과 7동은 객실 옆에 주차하실 수 있습니다.
           </p>
         </div>
       </details>
