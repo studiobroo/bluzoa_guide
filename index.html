@@ -795,6 +795,7 @@
       var empty = document.getElementById('noResult');
       var details = Array.prototype.slice.call(document.querySelectorAll('details.searchable'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var subs = Array.prototype.slice.call(document.querySelectorAll('.subhead'));
       var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
       var initialOpen = details.map(function (d) { return d.open; });
 
@@ -810,6 +811,7 @@
           d.open = initialOpen[i];
         });
         cards.forEach(function (c) { c.hidden = false; });
+        subs.forEach(function (p) { p.hidden = false; });
         secs.forEach(function (s) { s.hidden = false; });
         empty.hidden = true;
         clearBtn.hidden = true;
@@ -830,6 +832,12 @@
           var hit = hay(c).indexOf(q) !== -1;
           c.hidden = !hit;
           if (hit) any = true;
+        });
+        subs.forEach(function (p) {
+          var grid = p.nextElementSibling;
+          if (!grid || !grid.classList.contains('cards')) return;
+          var shown = Array.prototype.some.call(grid.querySelectorAll('.card'), function (c) { return !c.hidden; });
+          p.hidden = !shown;
         });
         secs.forEach(function (s) {
           var kids = s.querySelectorAll('details.searchable, .card');
