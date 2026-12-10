@@ -35,6 +35,7 @@
       --fs-title: 25px;
       --fs-title-lg: 26px;
       --fs-h2: 17.5px;
+      --fs-step: 17px;
       --fs-body: 16px;
       --fs-sub: 14.5px;
       --fs-label: 14px;
@@ -122,33 +123,63 @@
       letter-spacing: var(--ls-body);
       color: var(--sub);
     }
+
+    /* ── brief card ── */
     .brief {
-      margin-top: var(--sp-6);
-      padding: var(--sp-6) var(--sp-6);
+      margin-top: var(--sp-5);
+      padding: var(--sp-2) var(--sp-6);
       border-radius: 16px;
       background: var(--surface);
+    }
+    .brow {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: var(--sp-4);
+      align-items: baseline;
+      padding: var(--sp-3) 0;
+    }
+    .brow .bk {
       font-size: var(--fs-sub);
-      line-height: 1.9;
+      line-height: var(--lh-sub);
       letter-spacing: var(--ls-body);
-      color: var(--body);
-    }
-    .brief b {
-      font-weight: 600;
       color: var(--sub);
-      margin-right: var(--sp-2);
     }
-    .brief a {
+    .brow .bv {
+      font-size: var(--fs-sub);
+      line-height: var(--lh-sub);
+      letter-spacing: var(--ls-body);
+      font-weight: 500;
       color: var(--ink);
-      text-decoration: none;
     }
+    .brow .bv.time {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      letter-spacing: var(--ls-h2);
+    }
+    .brow a { color: var(--ink); text-decoration: none; }
+
+    /* ── manner time band ── */
     .manner {
-      margin-top: var(--sp-6);
-      font-size: var(--fs-body);
-      line-height: 1.7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px var(--sp-3);
+      margin-top: var(--sp-5);
+      padding: var(--sp-4) var(--sp-5);
+      border-radius: 12px;
+      background: var(--brand-soft);
+      font-size: var(--fs-sub);
+      line-height: 1.65;
       letter-spacing: var(--ls-body);
       color: var(--body);
     }
-    .manner strong { font-weight: 700; color: var(--brand); }
+    .manner b {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      letter-spacing: var(--ls-h2);
+      color: var(--brand);
+      white-space: nowrap;
+    }
 
     /* ── search ── */
     .search {
@@ -266,6 +297,14 @@
       text-underline-offset: 5px;
     }
     summary:hover .label { text-decoration-color: var(--muted); }
+    summary .hint {
+      flex: 0 1 auto;
+      font-size: var(--fs-sub);
+      font-weight: 500;
+      letter-spacing: var(--ls-body);
+      color: var(--sub);
+      white-space: nowrap;
+    }
     .chev {
       flex: 0 0 14px;
       width: 14px;
@@ -314,6 +353,62 @@
     }
     .nw { white-space: nowrap; }
 
+    /* ── numbered steps ── */
+    .steps > .step + .step { margin-top: var(--sp-6); }
+    .step-t {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      font-size: var(--fs-step);
+      font-weight: 700;
+      line-height: var(--lh-h2);
+      letter-spacing: var(--ls-h2);
+      color: var(--ink);
+    }
+    .step-t .num {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 22px;
+      text-align: center;
+      letter-spacing: 0;
+    }
+    .step > p { margin-top: var(--sp-3); }
+
+    /* ── key value rows ── */
+    .kv { margin-top: var(--sp-4); }
+    .kv .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      padding: var(--sp-2) 0;
+      font-size: var(--fs-sub);
+      line-height: var(--lh-sub);
+      letter-spacing: var(--ls-body);
+    }
+    .kv .k { color: var(--sub); flex: 1 1 auto; min-width: 0; }
+    .kv .v {
+      flex: 0 0 auto;
+      text-align: right;
+      font-weight: 700;
+      font-size: var(--fs-body);
+      letter-spacing: var(--ls-h2);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .kv .v em {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--sub);
+      margin-left: 3px;
+    }
+
     .qa > b {
       display: block;
       font-size: var(--fs-body);
@@ -325,6 +420,7 @@
     .qa > span { display: block; margin-top: var(--sp-2); }
     .qa > span + span { margin-top: var(--sp-1); }
     .qa + .qa { margin-top: var(--sp-7); }
+    .qa .kv { margin-top: var(--sp-3); }
 
     /* ── photos ── */
     .ph {
@@ -360,6 +456,7 @@
       gap: var(--sp-8);
       margin-top: var(--sp-5);
     }
+    .body > .cards { margin-top: var(--sp-2); }
     .card img {
       display: block;
       width: 100%;
@@ -465,107 +562,134 @@
 
     <h1>🏡 입실 안내</h1>
 
-    <p class="lead">도착하시면 안내실(매점)에서 체크인한 뒤 객실로 들어가시면 됩니다. 입실 전에 확인하시면 좋은 내용을 모았습니다.</p>
+    <p class="lead">도착하시면 안내실에서 체크인하고 바로 객실로 들어가시면 됩니다. 입실 전에 한 번 읽어 두시면 좋은 내용을 이 한 장에 담았습니다.</p>
 
     <div class="brief">
-      <p><b>입실</b>오후 3시</p>
-      <p><b>퇴실</b>오전 11시</p>
-      <p><b>주소</b>강원특별자치도 춘천시 남산면 오양골길 128</p>
-      <p><b>안내실</b><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a>, <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡</a></p>
+      <div class="brow"><span class="bk">입실</span><span class="bv time">오후 3시</span></div>
+      <div class="brow"><span class="bk">퇴실</span><span class="bv time">오전 11시</span></div>
+      <div class="brow"><span class="bk">주소</span><span class="bv">강원특별자치도 춘천시 남산면 오양골길 128</span></div>
+      <div class="brow"><span class="bk">안내실</span><span class="bv"><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a>, <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡</a></span></div>
     </div>
 
-    <p class="manner">밤 10시부터는 모두가 편히 쉴 수 있는 <strong>매너타임</strong>입니다. 늦은 시간에는 조금만 조용한 배려 부탁드려요.</p>
+    <p class="manner"><b>매너타임 밤 10시</b>다른 객실도 쉬는 시간이에요. 대화 소리와 음악은 조금만 낮춰 주세요.</p>
 
     <div class="search" role="search">
       <svg class="search-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="온수풀, 바베큐, 와이파이, 주차, 맛집 검색" autocomplete="off" aria-label="안내 검색" />
       <button id="qClear" class="q-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
     </div>
-    <p class="empty" id="noResult" aria-live="polite" hidden>검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>
+    <p class="empty" id="noResult" aria-live="polite" hidden>찾는 내용이 없습니다. 다른 단어로 한 번 더 검색해 보세요.</p>
 
     <section class="sec">
       <h2><span class="ico">📌</span>공통 입실 안내</h2>
 
-      <details class="searchable" open data-keywords="매너타임 도착 체크인 주차 시간 얼리 레이트 늦게 도착 도어락 열쇠 분리수거 쓰레기 세척실 설거지">
+      <details class="searchable" open data-keywords="매너타임 도착 체크인 안내실 매점 주차 시간 얼리 레이트 늦게 도착 도어락 열쇠 분리수거 쓰레기 세척실 설거지">
         <summary><span class="ico">🚪</span><span class="label">도착 후 입실 순서</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p class="item-t">1. 먼저 주차해 주세요</p>
-          <p>도착하시면 차부터 편하게 세워 주세요. 풀카라반과 펜션(브루방, 조아방, 사랑방)은 객실 바로 옆에, 글램핑 1동과 7동도 객실 옆에 주차하시면 됩니다. 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요.</p>
+          <div class="steps">
+            <div class="step">
+              <p class="step-t"><span class="num">1</span>먼저 주차부터</p>
+              <p>도착하시면 차부터 세우시면 됩니다. 풀카라반과 펜션(브루방, 조아방, 사랑방)은 객실 바로 옆에, 글램핑 1동과 7동도 객실 옆에 세우시면 됩니다. 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요.</p>
+            </div>
 
-          <p class="item-t">2. 안내실(매점)에서 체크인</p>
-          <p>오후 3시에 맞춰 안내실(매점)에 들러 체크인해 주세요. 도어락이나 열쇠는 따로 없어서 체크인하신 뒤 바로 객실로 들어가시면 됩니다. 현장 결제가 필요하신 경우와 바베큐 쿠폰, 리뷰 작성 세트 수령, 낚시대 대여, 불멍 장작 구매도 안내실에서 함께 도와드립니다.</p>
+            <div class="step">
+              <p class="step-t"><span class="num">2</span>안내실에서 체크인</p>
+              <p>오후 3시에 맞춰 안내실로 오셔서 체크인하시면 됩니다. 도어락이나 열쇠는 따로 없어서 체크인한 뒤 바로 객실로 들어가시면 됩니다. 현장 결제가 필요하신 경우, 바베큐 쿠폰과 리뷰 작성 세트 확인, 낚시대 대여도 안내실에서 함께 챙겨 드립니다.</p>
+              <p>매점은 안내실과 따로 떨어진 별도 공간입니다. 셀프바 반찬과 장작, 술과 음료는 매점에서 사 오시면 됩니다.</p>
+            </div>
 
-          <p class="item-t">3. 일찍 도착하셨다면</p>
-          <p>차를 미리 세워 두시고 계곡이나 잔디 운동장에서 시간을 보내시다가 입실하시면 됩니다. 얼리체크인과 레이트체크아웃은 당일 청소와 예약 상황에 따라 달라질 수 있어, 원하시면 <span class="nw">010-9977-8214</span>로 미리 문의해 주세요.</p>
+            <div class="step">
+              <p class="step-t"><span class="num">3</span>일찍 도착하셨다면</p>
+              <p>차를 미리 세워 두시고 계곡이나 잔디 운동장에서 시간을 보내셔도 괜찮습니다. 얼리체크인과 레이트체크아웃은 그날 청소 일정과 예약 상황에 따라 달라지니, 필요하시면 <span class="nw">010-9977-8214</span>로 먼저 전화 주세요.</p>
+            </div>
 
-          <p class="item-t">4. 퇴실은 오전 11시</p>
-          <p>분리수거장은 설거지하는 세척실 옆, 안내실과 세척실 사이에 있습니다. 버리실 것이 있으면 이곳에 편하게 놓아 주세요. 나가시기 전에 궁금한 점이 있으시면 안내실로 편하게 말씀해 주세요.</p>
+            <div class="step">
+              <p class="step-t"><span class="num">4</span>퇴실은 오전 11시</p>
+              <p>분리수거장은 세척실 옆, 안내실과 세척실 사이에 있습니다. 버리실 쓰레기는 이곳에 두고 나가시면 됩니다. 나가시기 전에 궁금한 점이 있으면 안내실로 오시거나 전화 주세요.</p>
+            </div>
 
-          <p class="item-t">5. 밤 10시부터는 매너타임</p>
-          <p>다른 객실도 쉬고 있는 시간입니다. 대화 소리와 음악을 조금만 낮춰 주시면 모두 편안하게 쉬실 수 있어요. 바베큐와 불멍도 이 시간에는 소리가 크지 않게 즐겨 주시면 좋겠습니다.</p>
+            <div class="step">
+              <p class="step-t"><span class="num">5</span>밤 10시부터 매너타임</p>
+              <p>다른 객실도 쉬고 있는 시간입니다. 대화 소리와 음악을 조금만 낮춰 주시면 다 같이 편히 쉴 수 있어요. 바베큐와 불멍도 이 시간에는 소리가 크지 않게 즐겨 주세요.</p>
+            </div>
+          </div>
         </div>
       </details>
 
       <details class="searchable" data-keywords="와이파이 wifi 무선인터넷 인터넷 연결 비번 비밀번호">
         <summary><span class="ico">📶</span><span class="label">와이파이</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>숙소 와이파이는 비밀번호 없이 바로 연결하실 수 있습니다. 휴대폰의 와이파이 목록에서 선택해 주시고, 연결이 잘 되지 않으면 안내실에 편하게 말씀해 주세요.</p>
+          <p>숙소 와이파이는 비밀번호 없이 바로 연결됩니다. 휴대폰 와이파이 목록에서 숙소 네트워크를 골라 주세요. 연결이 안 잡히면 안내실로 알려 주시면 확인해 드리겠습니다.</p>
         </div>
       </details>
 
-      <details class="searchable" data-keywords="질문 FAQ 얼리 칫솔 치약 수건 인원 추가요금 택배 장보기 미성년자 반려견 매너타임 와이파이 비밀번호 도어락 열쇠">
+      <details class="searchable" data-keywords="질문 FAQ 얼리 칫솔 치약 수건 인원 추가요금 택배 장보기 미성년자 반려견 매너타임 와이파이 비밀번호 도어락 열쇠 안내실">
         <summary><span class="ico">📄</span><span class="label">자주하는 질문 FAQ</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p class="qa"><b>Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</b><span>미리 오셔서 주차해 두시고 계곡이나 잔디 운동장에서 시간을 보내시다가 <strong>오후 3시</strong>에 입실하시면 됩니다. 얼리체크인은 당일 사정에 따라 달라질 수 있으니 <span class="nw">010-9977-8214</span>로 문의해 주세요.</span></p>
+          <p class="qa"><b>Q. 입실 시간보다 일찍 도착하면 어떻게 하나요?</b><span>차를 먼저 세워 두시고 계곡이나 잔디 운동장에서 시간을 보내다가 <strong>오후 3시</strong>에 들어가시면 됩니다. 얼리체크인은 그날 사정에 따라 달라지니 <span class="nw">010-9977-8214</span>로 확인해 주세요.</span></p>
 
-          <p class="qa"><b>Q. 일회용 칫솔과 치약, 수건이 있나요?</b><span>일회용 칫솔과 치약은 구비되어 있습니다. 수건은 카라반과 펜션에 준비되어 있고, <strong>글램핑은 수건만 따로 챙겨 오시면 됩니다.</strong></span></p>
+          <p class="qa"><b>Q. 일회용 칫솔과 치약, 수건이 있나요?</b><span>일회용 칫솔과 치약은 준비되어 있습니다. 수건은 카라반과 펜션에 있고, <strong>글램핑은 수건만 따로 챙겨 오셔야 합니다.</strong></span></p>
 
-          <p class="qa"><b>Q. 매너타임은 언제인가요?</b><span><strong>밤 10시</strong>부터입니다. 그 시간 이후에는 대화 소리와 음악을 조금만 낮춰 주시면 감사하겠습니다. 매점 셀프바도 밤 10시에 마감합니다.</span></p>
+          <p class="qa"><b>Q. 매너타임은 언제인가요?</b><span><strong>밤 10시</strong>부터입니다. 그때부터는 대화 소리와 음악을 조금 낮춰 주세요. 매점 셀프바도 밤 10시에 닫습니다.</span></p>
 
-          <p class="qa"><b>Q. 식기류는 준비되어 있나요?</b><span>객실마다 코펠과 기본 식기류가 모두 구비되어 있습니다.</span></p>
+          <p class="qa"><b>Q. 식기류는 준비되어 있나요?</b><span>객실마다 코펠과 기본 식기가 다 갖춰져 있습니다.</span></p>
 
-          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월 이상부터 추가요금이 붙습니다. <strong>카라반과 펜션은 1인 2만 원, 글램핑은 1인 1만 원</strong>이고 현장에서 결제해 주시면 됩니다. 36개월이 막 지난 아이는 무료로 해 드리고 있어요.</span><span>객실 인원 추가비를 내셨다면 바베큐는 별도 추가요금 없이 드실 수 있습니다. 최대 인원 안에서 1~2명 변동은 입실 당일 안내실에 말씀해 주시면 되고, 직계가족으로 정원을 넘으시는 경우에는 <span class="nw">010-9977-8214</span>로 미리 문의해 주세요.</span></p>
+          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월 이상부터 추가요금이 붙습니다. 현장에서 결제하시면 됩니다.</span>
+            <span class="kv">
+              <span class="row"><span class="k">카라반, 펜션 1인</span><span class="v">2만 원</span></span>
+              <span class="row"><span class="k">글램핑 1인</span><span class="v">1만 원</span></span>
+            </span>
+            <span><strong>36개월이 갓 지난 아이는 별도 추가요금 없이 무료로 받고 있습니다.</strong> 객실 추가 인원비를 내셨다면 바베큐는 따로 돈을 받지 않습니다. 최대 인원 안에서 1~2명 정도 바뀌는 건 당일 안내실에 말씀해 주시고, 직계가족이라 정원을 넘기셔야 하면 <span class="nw">010-9977-8214</span>로 미리 연락 주세요.</span></p>
 
-          <p class="qa"><b>Q. 입실 당일 택배나 장보기를 미리 보내도 되나요?</b><span>입실하는 날 도착하도록 주문하시면 안내실에서 받아 보관해 드립니다. 주소는 강원특별자치도 춘천시 남산면 오양골길 128 브루조아입니다.</span></p>
+          <p class="qa"><b>Q. 입실 당일 택배나 장보기를 미리 보내도 되나요?</b><span>입실하는 날 도착하게 주문하시면 안내실에서 받아 두겠습니다. 주소는 강원특별자치도 춘천시 남산면 오양골길 128 브루조아입니다.</span></p>
 
-          <p class="qa"><b>Q. 미성년자만 숙박할 수 있나요?</b><span>동성끼리만 이용 가능하며 혼성 숙박은 불가합니다. 투숙하시는 분 전원의 숙박동의서와 가족관계증명서를 지참해 주시고, 예약 전에 <span class="nw">010-9977-8214</span>로 먼저 연락해 주세요.</span></p>
+          <p class="qa"><b>Q. 미성년자만 숙박할 수 있나요?</b><span>동성끼리만 묵으실 수 있고 혼성 숙박은 불가합니다. 오시는 분 모두의 숙박동의서와 가족관계증명서를 챙겨 주시고, 예약 전에 <span class="nw">010-9977-8214</span>로 먼저 연락 주세요.</span></p>
 
-          <p class="qa"><b>Q. 반려견과 함께 갈 수 있나요?</b><span>숙소 내 반려견 동반 입실은 불가한 점 양해 부탁드립니다. 야외 계곡 식당을 이용하실 때는 목줄을 착용하시면 함께 오실 수 있습니다.</span></p>
+          <p class="qa"><b>Q. 반려견과 함께 갈 수 있나요?</b><span>숙소 안에는 반려견과 함께 들어오실 수 없습니다. 야외 계곡 식당을 쓰실 때는 목줄을 채워 주시면 같이 오셔도 됩니다.</span></p>
 
-          <p class="qa"><b>Q. 와이파이 비밀번호가 있나요?</b><span>비밀번호는 없습니다. 와이파이 목록에서 바로 연결하실 수 있고, 연결이 되지 않으면 안내실에 말씀해 주세요.</span></p>
+          <p class="qa"><b>Q. 와이파이 비밀번호가 있나요?</b><span>비밀번호는 따로 없습니다. 와이파이 목록에서 바로 연결하시고, 안 잡히면 안내실로 말씀해 주세요.</span></p>
 
-          <p class="qa"><b>Q. 도어락이나 열쇠는 어떻게 받나요?</b><span>도어락은 없습니다. 도착하시면 안내실(매점)에서 체크인하고 바로 객실로 들어가시면 됩니다.</span></p>
+          <p class="qa"><b>Q. 도어락이나 열쇠는 어떻게 받나요?</b><span>도어락과 열쇠는 없습니다. 도착하시면 <strong>안내실</strong>에서 체크인하고 바로 객실로 들어가시면 됩니다. 매점이 아니라 안내실인 점만 기억해 주세요.</span></p>
         </div>
       </details>
 
-      <details class="searchable" data-keywords="바베큐 BBQ 고기 숯 셀프바 매점 무한리필 매너타임 밤10시 주류 소주 맥주">
+      <details class="searchable" data-keywords="바베큐 BBQ 고기 숯 셀프바 매점 안내실 무한리필 매너타임 밤10시 주류 소주 맥주">
         <summary><span class="ico">🍖</span><span class="label">바베큐 &amp; 매점 이용 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">BBQ 2인 세트</p>
-          <p>입실 후 안내실로 오시면 드립니다. 리뷰를 작성하시거나 바베큐 쿠폰을 쓰시면 2인 세트와 첫 숯불 셋팅이 <strong>추가요금 없이</strong> 나갑니다.</p>
-          <p class="note">목살 250g, 숯불 닭갈비 300g, 소시지, 새우 2개, 가리비 2개, 가래떡, 고구마 또는 감자, 즉석밥 2개 또는 육개장 2개 중 택 1</p>
-          <p>식당 사정에 따라 10분에서 30분 정도 늦게 준비될 수 있습니다. 3인 이상이시거나 음식 추가가 필요하시면 <span class="nw">010-9977-8214</span>로 미리 문자나 전화 주시면 맞춰 준비해 두겠습니다.</p>
+          <p>입실하신 뒤 안내실로 오시면 드립니다. 리뷰를 남기시거나 바베큐 쿠폰을 쓰시면 2인 세트와 첫 숯불 셋팅이 <strong>추가요금 없이</strong> 나갑니다.</p>
+          <p class="note">목살 250g, 숯불 닭갈비 300g, 소시지, 새우 2개, 가리비 2개, 가래떡, 고구마 또는 감자, 즉석밥 2개나 육개장 2개 중 하나</p>
+          <p>식당 사정에 따라 10~30분쯤 늦게 나갈 수 있습니다. 3인 이상이시거나 고기를 더 드실 생각이면 <span class="nw">010-9977-8214</span>로 미리 문자나 전화 주세요. 맞춰 준비해 두겠습니다.</p>
 
           <p class="item-t">숯불과 그릴</p>
-          <p>글램핑은 야외 데크 숯불에서, 카라반은 수영장 옆 실내 안방그릴에서 드시면 됩니다. 비가 오는 날에도 글램핑 데크는 가림막이 있어 바베큐를 즐기실 수 있습니다.</p>
-          <p>숯을 추가하시면 1kg에 <strong>1만 원</strong>, 연박으로 다음 날 새 숯을 요청하시면 <strong>2만 원</strong>입니다.</p>
+          <p>글램핑은 데크의 숯불에서, 카라반은 수영장 옆 안방그릴에서 구워 드시면 됩니다. 비 오는 날에도 글램핑 데크는 가림막이 있어 바베큐를 하실 수 있습니다.</p>
+          <div class="kv">
+            <div class="row"><span class="k">숯 추가 (1kg)</span><span class="v">1만 원</span></div>
+            <div class="row"><span class="k">연박 다음 날 새 숯</span><span class="v">2만 원</span></div>
+          </div>
 
           <p class="item-t">외부 음식 반입</p>
-          <p>바베큐 세트를 받으셔도 나머지 고기와 음식, 간식, 주류는 자유롭게 사 오셔도 됩니다. 다만 야외 계곡 식당을 이용하실 때는 외부 음식 반입이 불가한 점 양해 부탁드립니다.</p>
+          <p>바베큐 세트를 받으셔도 나머지 고기와 음식, 간식, 술은 직접 사 오셔도 됩니다. 다만 야외 계곡 식당을 쓰실 때는 외부 음식 반입이 불가합니다.</p>
 
           <p class="item-t">매점 셀프바와 주류</p>
-          <p>밑반찬과 조미료, 쌈채소는 매점 셀프바에서 <strong>밤 10시까지 무한 리필</strong>로 가져다 드실 수 있습니다. 고추와 깻잎, 쌈무, 마늘은 당일 준비에 따라 달라지니 필요하시면 챙겨 오시는 편이 좋습니다.</p>
-          <p>매점에서는 소주와 맥주, 무알콜맥주를 판매하고 있어 다른 주류나 음료는 미리 사 오시면 좋습니다.</p>
+          <p>매점은 안내실과 따로 있는 공간입니다. 밑반찬과 조미료, 쌈채소는 매점 셀프바에서 <strong>밤 10시까지 무한 리필</strong>로 가져가실 수 있습니다. 고추와 깻잎, 쌈무, 마늘은 그날 준비량에 따라 다르니 챙겨 오시는 편이 좋습니다.</p>
+          <p>매점에서 소주와 맥주, 무알콜맥주를 팔고 있습니다. 다른 술이나 음료는 미리 사 오시면 됩니다.</p>
         </div>
       </details>
 
       <details class="searchable" data-keywords="온수풀 수영장 물놀이 미온수 32 35 카라반 튜브 수질 온도 연박">
         <summary><span class="ico">🏊</span><span class="label">카라반 온수풀 이용 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>카라반마다 <strong>3.2m × 3.5m</strong>, 깊이 <strong>80~90cm</strong>의 온수풀이 있습니다. 성인 허리께 오는 깊이라 아이들이 놀기에 좋고, 난방과 식사 공간이 함께 있어 보호자가 옆에서 식사하며 아이들 노는 모습을 편하게 지켜보실 수 있습니다.</p>
-          <p>미온수 <strong>32℃(4만 원)</strong>는 아이들 물놀이에 좋고, <strong>35℃(5.9만 원)</strong>는 쌀쌀할 때 어른들이 따뜻하게 들어가시기 좋습니다. 신청하지 않으시면 냉수로 제공됩니다. 2박으로 머무시는 경우에는 32℃ 6만 원, 35℃ 8.9만 원입니다.</p>
-          <p>지하수를 데우는 데 <strong>24시간에서 48시간</strong>이 걸려 <strong>하루 전까지 꼭 신청해 주셔야</strong> 합니다. 당일 온도 변경이나 물 교체는 어려운 점 양해 부탁드립니다.</p>
-          <p>수시로 수중 청소와 수질 관리를 하고 있습니다. <strong>튜브 대여는 하지 않아</strong> 필요하시면 개별로 지참해 주세요. 초등 저학년 아이들은 튜브 없이도 이용하실 수 있는 수심입니다.</p>
+          <p>카라반마다 <strong>3.2m × 3.5m</strong>, 깊이 <strong>80~90cm</strong>의 온수풀이 있습니다. 어른 허리께 오는 깊이라 아이들이 놀기 좋고, 난방과 식사 공간이 함께 있어 보호자가 옆에서 식사하며 아이들 노는 모습을 볼 수 있습니다.</p>
+          <div class="kv">
+            <div class="row"><span class="k">미온수 32℃ 1박</span><span class="v">4만 원</span></div>
+            <div class="row"><span class="k">미온수 32℃ 2박</span><span class="v">6만 원</span></div>
+            <div class="row"><span class="k">미온수 35℃ 1박</span><span class="v">5만 9천 원</span></div>
+            <div class="row"><span class="k">미온수 35℃ 2박</span><span class="v">8만 9천 원</span></div>
+          </div>
+          <p>32℃는 아이들 물놀이에 좋고, 35℃는 쌀쌀할 때 어른이 따뜻하게 들어가시기 좋습니다. 신청하지 않으시면 냉수로 나갑니다.</p>
+          <p>지하수를 데우는 데 <strong>24~48시간</strong>이 걸려서 <strong>하루 전까지는 신청하셔야</strong> 합니다. 당일에는 온도를 바꾸거나 물을 갈아 드리기 어렵습니다.</p>
+          <p>수시로 수중 청소와 수질 관리를 하고 있습니다. <strong>튜브 대여는 하지 않으니</strong> 필요하시면 챙겨 오세요. 초등 저학년은 튜브 없이도 놀 수 있는 수심입니다.</p>
           <img class="ph" src="images/09-pool.jpg" alt="카라반 온수풀" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/01-tube.jpg" alt="온수풀 튜브" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
@@ -574,15 +698,15 @@
       <details class="searchable" data-keywords="야외 수영장 여름 물놀이 6월 8월 복장">
         <summary><span class="ico">🌊</span><span class="label">야외 수영장 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>야외 수영장은 <strong>6월 1일부터 8월 31일까지</strong> 운영합니다. 이용 시간은 입실 후부터 오후 6시까지이고, 복장은 수영복이나 간편복 모두 괜찮습니다. 날씨에 따라 기간과 시간이 조금씩 달라질 수 있습니다.</p>
+          <p>야외 수영장은 <strong>6월 1일부터 8월 31일까지</strong> 문을 엽니다. 입실하신 뒤부터 오후 6시까지 쓰실 수 있고, 수영복이든 간편복이든 괜찮습니다. 날씨에 따라 기간과 시간은 조금씩 달라집니다.</p>
         </div>
       </details>
 
-      <details class="searchable" data-keywords="불멍 장작 화로대 오로라 캠프파이어 모닥불">
+      <details class="searchable" data-keywords="불멍 장작 화로대 오로라 캠프파이어 모닥불 매점">
         <summary><span class="ico">🔥</span><span class="label">불멍 &amp; 장작 이용 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>객실별로 화로대가 준비되어 있고, 개인 화로대를 챙겨 오셔도 됩니다. 장작은 매점에서 구매하실 수 있습니다.</p>
-          <p>장작과 화로대, 토치, 오로라 가루가 들어간 <strong>불멍 세트가 2만 원</strong>이고, 안전을 위해 외부 장작 반입은 불가한 점 양해 부탁드립니다.</p>
+          <p>객실마다 화로대가 있고, 개인 화로대를 가져오셔도 됩니다. 장작은 매점에서 사실 수 있습니다.</p>
+          <p>장작과 화로대, 토치, 오로라 가루가 든 <strong>불멍 세트가 2만 원</strong>입니다. 안전 때문에 외부 장작은 반입이 불가합니다.</p>
           <img class="ph" src="images/07-fire.jpg" alt="불멍 화로대" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
@@ -591,23 +715,23 @@
         <summary><span class="ico">🌡️</span><span class="label">겨울철 이용 및 난방 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">카라반</p>
-          <p>바닥 보일러와 온풍기가 구비되어 있어 실내는 따뜻합니다.</p>
+          <p>바닥 보일러와 온풍기가 있어 실내는 따뜻합니다.</p>
           <p class="item-t">글램핑</p>
-          <p>바닥 난방과 온풍기, 난로까지 준비되어 있어 겨울에도 따뜻하게 지내실 수 있습니다. 수건만 개별로 챙겨 주세요.</p>
-          <p>실내는 따뜻하지만 오가는 길이 추우니 따뜻한 겉옷을 한 겹 챙기시면 좋습니다.</p>
+          <p>바닥 난방과 온풍기, 난로까지 있어 겨울에도 따뜻합니다. 수건만 따로 챙겨 주세요.</p>
+          <p>실내는 따뜻하지만 오가는 길이 추우니 겉옷을 한 겹 더 챙기시면 좋습니다.</p>
           <img class="ph" src="images/03-winter.jpg" alt="브루조아 겨울" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
 
-      <details class="searchable" data-keywords="계곡 패들보드 카약 낚시 낚시대 물놀이 수심 101 105">
+      <details class="searchable" data-keywords="계곡 패들보드 카약 낚시 낚시대 물놀이 수심 101 105 안내실">
         <summary><span class="ico">🎣</span><span class="label">계곡, 패들보드, 낚시터 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">계곡</p>
-          <p>숙소 앞 계곡은 발목부터 성인 가슴까지 깊어지는 구조이고, 산에서 내려오는 맑은 물이 흐릅니다. <strong>글램핑과 카라반 101~105동이 계곡과 가장 가깝습니다.</strong></p>
+          <p>숙소 앞 계곡은 발목에서 어른 가슴까지 깊어지고, 산에서 내려오는 맑은 물이 흐릅니다. <strong>글램핑과 카라반 101~105동이 계곡과 가장 가깝습니다.</strong></p>
           <p class="item-t">패들보드와 카약</p>
-          <p>투숙객은 패들보드와 카약을 <strong>무료</strong>로 이용하실 수 있습니다. 날씨와 계곡 수량에 따라 봄부터 가을까지 위주로 운영하며, 기상이 좋지 않거나 동절기에는 안전을 위해 이용이 어려울 수 있습니다.</p>
+          <p>투숙객은 패들보드와 카약을 <strong>무료</strong>로 쓰실 수 있습니다. 날씨와 계곡 물 양에 따라 봄부터 가을까지 운영하고, 궂은 날이나 겨울에는 안전상 이용이 어렵습니다.</p>
           <p class="item-t">낚시터</p>
-          <p>낚시대는 안내실에서 <strong>1만 원</strong>에 빌려 드립니다. 입실하실 때 말씀해 주시면 준비해 두겠습니다.</p>
+          <p>낚시대는 <strong>안내실</strong>에서 <strong>1만 원</strong>에 빌려 드립니다. 입실하실 때 말씀해 주시면 미리 준비해 두겠습니다.</p>
           <img class="ph" src="images/04-fishing.jpg" alt="브루조아 낚시터" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/02-valley.jpg" alt="브루조아 계곡" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
@@ -616,25 +740,38 @@
       <details class="searchable" data-keywords="야외 계곡 식당 백숙 닭볶음탕 삼겹살 목살 숯불닭갈비 예약 시즌 메뉴 가격">
         <summary><span class="ico">🍲</span><span class="label">야외 계곡 식당 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>야외 계곡 식당은 <strong>봄부터 가을까지만 시즌제</strong>로 운영하고, 늦가을부터 초봄 동계 시즌에는 쉬고 있습니다.</p>
-          <p>운영 시즌에는 <strong>100% 예약제</strong>입니다. 백숙, 닭볶음탕, 삼겹살, 목살, 숯불닭갈비를 준비하며 당일에는 자리가 없을 수 있으니 미리 예약해 주시면 좋습니다. 예약과 문의는 <span class="nw">010-9977-8214</span>입니다.</p>
-          <p>대표 메뉴는 생삼겹살과 목살 18,000원, 숯불닭갈비 16,000원, 토종닭 백숙 79,000원이고 2인 세트 69,000원, 4인 세트 129,000원도 있습니다. 아래 메뉴판 사진에서 전체 가격을 보실 수 있습니다.</p>
-          <p>숙소에서는 외부 음식을 자유롭게 반입하실 수 있지만, 야외 계곡 식당을 이용하실 때는 외부 음식 반입이 불가합니다.</p>
+          <p>야외 계곡 식당은 <strong>봄부터 가을까지만</strong> 하고, 늦가을부터 초봄까지는 쉽니다.</p>
+          <p>하는 동안은 <strong>100% 예약제</strong>입니다. 백숙, 닭볶음탕, 삼겹살, 목살, 숯불닭갈비를 내고, 당일에는 자리가 없을 수 있으니 미리 예약하시는 편이 좋습니다. 예약과 문의는 <span class="nw">010-9977-8214</span>입니다.</p>
+          <div class="kv">
+            <div class="row"><span class="k">생삼겹살, 목살</span><span class="v">18,000원</span></div>
+            <div class="row"><span class="k">숯불닭갈비</span><span class="v">16,000원</span></div>
+            <div class="row"><span class="k">토종닭 백숙</span><span class="v">79,000원</span></div>
+            <div class="row"><span class="k">2인 세트</span><span class="v">69,000원</span></div>
+            <div class="row"><span class="k">4인 세트</span><span class="v">129,000원</span></div>
+          </div>
+          <p>전체 가격은 아래 메뉴판 사진에서 보실 수 있습니다.</p>
+          <p>숙소에서는 외부 음식을 자유롭게 드셔도 되지만, 야외 계곡 식당을 쓰실 때는 반입이 불가합니다.</p>
           <img class="ph" src="images/06-menu.jpg" alt="야외 계곡 식당 가격표" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
 
-      <details class="searchable" data-keywords="장보기 배달 픽업 마트 할인 카트 ATV 서바이벌 레저 하나로마트">
+      <details class="searchable" data-keywords="장보기 배달 픽업 마트 할인 카트 ATV 서바이벌 레저 하나로마트 톡톡">
         <summary><span class="ico">🛒</span><span class="label">장보기, 배달, 픽업 &amp; 레저 할인</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">장보기</p>
-          <p>남산면 하나로마트까지 차로 약 10분 거리입니다. 코펠과 기본 식기류는 객실에 준비되어 있으니 고기와 드실 것만 챙겨 오시면 됩니다.</p>
+          <p>남산면 하나로마트까지 차로 10분쯤 걸립니다. 코펠과 기본 식기는 객실에 있으니 고기와 드실 것만 사 오시면 됩니다.</p>
           <p class="item-t">배달</p>
-          <p>또래오래와 맘스터치에서 배달 주문이 가능합니다.</p>
+          <p>또래오래와 맘스터치에서 배달을 시킬 수 있습니다.</p>
           <p class="item-t">역 픽업과 픽드롭</p>
-          <p>백양리역과 강촌역에서 무료 픽업을 도와드립니다. 입실 픽업은 <strong>오후 8시까지</strong>, 퇴실 픽드롭은 오전 11시까지이고, 출발 전이나 1~2일 전에 <span class="nw">010-9977-8214</span>로 연락 주시면 됩니다.</p>
+          <p>백양리역과 강촌역에서 무료로 픽업해 드립니다. 입실 픽업은 <strong>오후 8시까지</strong>, 퇴실 픽드롭은 <strong>오전 11시까지</strong>이고, 하루나 이틀 전에 <span class="nw">010-9977-8214</span>로 알려 주세요.</p>
           <p class="item-t">강촌관광레저 50% 할인</p>
-          <p>리뷰를 작성해 주시면 강촌관광레저를 50% 할인가로 이용하실 수 있습니다. 카트는 2만 원에서 <strong>1만 원</strong>, ATV는 2.5만 원에서 <strong>1.25만 원</strong>, 서바이벌도 50% 할인되며 현금 기준입니다. 자세한 내용은 안내실에 편하게 문의해 주세요.</p>
+          <p>리뷰를 남기시면 강촌관광레저를 반값에 쓰실 수 있습니다. 현금 기준입니다.</p>
+          <div class="kv">
+            <div class="row"><span class="k">카트</span><span class="v">2만 원 → 1만 원</span></div>
+            <div class="row"><span class="k">ATV</span><span class="v">2만 5천 원 → 1만 2,500원</span></div>
+            <div class="row"><span class="k">서바이벌</span><span class="v">반값</span></div>
+          </div>
+          <p>자세한 건 안내실에 물어보시면 됩니다.</p>
         </div>
       </details>
     </section>
@@ -646,9 +783,9 @@
         <summary><span class="ico">🚐</span><span class="label">신축 풀카라반 (101~110동)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">인원과 구성</p>
-          <p>기준 2인, 최대 5인이며 독채로 운영됩니다. 객실마다 개별 온수풀과 실내 안방그릴 식사 공간, 화로대가 준비되어 있습니다.</p>
+          <p>기준 2인, 최대 5인이고 독채로 씁니다. 객실마다 온수풀과 실내 안방그릴 식사 공간, 화로대가 있습니다.</p>
           <p class="item-t">비품과 주차</p>
-          <p>수건과 일회용 칫솔, 치약, 식기류가 구비되어 있고 각 동 바로 옆에 전용 주차 공간(1대)이 있습니다.</p>
+          <p>수건과 일회용 칫솔, 치약, 식기가 준비되어 있고 각 동 옆에 차 한 대를 세우실 수 있습니다.</p>
         </div>
       </details>
 
@@ -656,13 +793,13 @@
         <summary><span class="ico">🏠</span><span class="label">브루방, 조아방, 사랑방 (자쿠지 펜션)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">브루방</p>
-          <p>기준 4인, 최대 8인입니다. 침실 2, 침대 2, 욕실 2에 대형 실내 자쿠지가 있습니다.</p>
+          <p>기준 4인, 최대 8인입니다. 침실 2, 침대 2, 욕실 2에 큰 실내 자쿠지가 있습니다.</p>
           <p class="item-t">조아방과 사랑방</p>
-          <p>각 기준 2인, 최대 4인입니다. 침실 1, 침대 1, 욕실 1에 실내 자쿠지가 있습니다.</p>
+          <p>각각 기준 2인, 최대 4인이고 침실 1, 침대 1, 욕실 1에 실내 자쿠지가 있습니다.</p>
           <p class="item-t">조아 사랑방</p>
-          <p>두 방을 함께 쓰시는 분리형으로 기준 4인, 최대 8인이며 자쿠지와 욕실이 각각 2개씩입니다.</p>
+          <p>두 방을 이어 쓰는 구조로 기준 4인, 최대 8인이고 자쿠지와 욕실이 각각 2개씩입니다.</p>
           <p class="item-t">비품과 주차</p>
-          <p>수건과 칫솔, 치약, 식기류가 구비되어 있고 객실 바로 옆에 주차하실 수 있습니다.</p>
+          <p>수건과 칫솔, 치약, 식기가 준비되어 있고 객실 옆에 세우시면 됩니다.</p>
         </div>
       </details>
 
@@ -670,11 +807,11 @@
         <summary><span class="ico">⛺</span><span class="label">감성 글램핑 (1~7번)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">인원과 구성</p>
-          <p>기준 2인, 최대 6인입니다. 더블 침대 2개와 개별 야외 바베큐 데크가 있고, 바닥 난방과 온풍기, 난로가 준비되어 있습니다.</p>
+          <p>기준 2인, 최대 6인입니다. 더블 침대 2개와 야외 바베큐 데크가 있고, 바닥 난방과 온풍기, 난로가 준비되어 있습니다.</p>
           <p class="item-t">공용 시설</p>
           <p>공용 화장실과 샤워실은 탁구장 옆에 있습니다.</p>
           <p class="item-t">주차와 준비물</p>
-          <p>2~6동은 입구 공용 주차장을 이용해 주시고, 1동과 7동은 객실 옆에 주차하실 수 있습니다. 수건은 개별로 챙겨 주세요.</p>
+          <p>2~6동은 입구 공용 주차장을, 1동과 7동은 객실 옆을 쓰시면 됩니다. 수건은 따로 챙겨 주세요.</p>
         </div>
       </details>
     </section>
@@ -688,7 +825,7 @@
           <p>사진을 누르면 크게 보실 수 있습니다.</p>
           <img class="layout-img" src="images/05-layout.jpg" alt="브루조아 배치도" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <p class="caption">
-            풀카라반과 펜션은 객실 바로 옆에 주차해 주시고, 글램핑 2~6동은 입구 공용 주차장을 이용해 주세요. 1동과 7동은 객실 옆에 주차하실 수 있습니다.
+            풀카라반과 펜션은 객실 바로 옆에, 글램핑 2~6동은 입구 공용 주차장에 세워 주세요. 1동과 7동은 객실 옆입니다.
           </p>
         </div>
       </details>
@@ -696,20 +833,23 @@
 
     <section class="sec">
       <h2><span class="ico">🗺️</span>주변 관광지</h2>
-      <p class="subhead">가까운 곳 (차로 5~20분)</p>
+
+      <details class="searchable" data-keywords="가까운 관광지 나들이 근처 스키장 눈썰매">
+        <summary><span class="ico">📍</span><span class="label">가까운 곳</span><span class="hint">차로 5~20분</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
       <div class="cards">
         <article class="card" data-keywords="엘리시안 스키 스키장 눈썰매 슬로프 보드 겨울 강촌">
           <img src="images/spot-elysian.jpg" alt="엘리시안 강촌 스키장" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>엘리시안 강촌 스키장</h3>
           <p class="meta">차로 약 10분, 4.8km</p>
-          <p class="desc">2026~2027 동계 시즌은 11월 28일 개장해 운영 중입니다. 초급과 중급 위주 슬로프라 가족이나 초보자도 부담 없이 즐기기 좋습니다.</p>
+          <p class="desc">2026~2027 동계 시즌은 11월 28일 개장해 지금 운영 중입니다. 초급과 중급 슬로프가 많아 가족이나 초보자도 부담 없이 탈 만합니다.</p>
           <a class="map" href="https://map.kakao.com/link/search/엘리시안강촌스키장" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
         <article class="card noimg" data-keywords="구곡폭포 레일파크 레일바이크 김유정 폭포 산책">
           <h3>구곡폭포 &amp; 강촌레일파크</h3>
           <p class="meta">구곡폭포 차로 약 14분, 7.2km / 레일파크 김유정역 약 21분, 14.1km</p>
-          <p class="desc">가볍게 걷기 좋은 숲길 폭포와 북한강을 따라 달리는 레일바이크 코스입니다.</p>
+          <p class="desc">가볍게 걷기 좋은 숲길 폭포와 북한강을 따라 달리는 레일바이크입니다.</p>
           <a class="map" href="https://map.kakao.com/link/search/구곡폭포" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -717,18 +857,22 @@
           <img src="images/spot-jadegarden.jpg" alt="제이드가든 수목원" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>제이드가든 수목원</h3>
           <p class="meta">차로 약 18분, 10.0km</p>
-          <p class="desc">유럽풍 정원과 숲 산책로가 잘 꾸며진 사계절 수목원입니다.</p>
+          <p class="desc">산책로랑 정원이 잘 가꿔져 있어 가볍게 둘러보기 좋습니다.</p>
           <a class="map" href="https://map.kakao.com/link/search/제이드가든수목원" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
       </div>
+        </div>
+      </details>
 
-      <p class="subhead">조금 더 이동하는 곳 (차로 25~60분)</p>
+      <details class="searchable" data-keywords="조금 먼 관광지 나들이 당일치기 레고랜드 산천어 남이섬 축제">
+        <summary><span class="ico">🚗</span><span class="label">조금 더 이동하는 곳</span><span class="hint">차로 25~60분</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
       <div class="cards">
         <article class="card" data-keywords="남이섬 나들이 섬 메타세쿼이아 가을">
           <img src="images/spot-nami.jpg" alt="남이섬" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>남이섬</h3>
           <p class="meta">차로 약 25분, 14.2km</p>
-          <p class="desc">메타세쿼이아길과 사계절 산책 코스로 유명한 대표 나들이 명소입니다.</p>
+          <p class="desc">메타세쿼이아길로 유명한 대표 나들이 코스입니다. 사계절 내내 걸을 거리가 이어집니다.</p>
           <a class="map" href="https://map.kakao.com/link/search/남이섬" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -736,25 +880,27 @@
           <img src="images/spot-legoland.jpg" alt="춘천 레고랜드 코리아" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>춘천 레고랜드 코리아</h3>
           <p class="meta">차로 약 36분, 23.4km</p>
-          <p class="desc">겨울 시즌인 11월 중순부터 3월 말까지는 주로 금요일, 토요일, 일요일에 10시부터 17시까지 운영하고, 12월 24일부터 1월 3일까지는 매일 문을 엽니다. 기상과 동절기 상황에 따라 일부 어트랙션이 제한될 수 있으니 방문 전 공식 캘린더를 확인해 주세요.</p>
+          <p class="desc">겨울 시즌인 11월 중순부터 3월 말까지는 금요일, 토요일, 일요일에 10시부터 17시까지 하고, 12월 24일부터 1월 3일까지는 매일 엽니다. 날씨나 동절기 상황에 따라 일부 놀이기구가 쉴 수 있으니 가시기 전에 공식 캘린더를 한 번 확인해 주세요.</p>
           <a class="map" href="https://map.kakao.com/link/search/레고랜드코리아" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
         <article class="card noimg" data-keywords="산천어 축제 얼음낚시 화천 눈썰매 겨울">
           <h3>얼음나라 화천 산천어축제</h3>
           <p class="meta">차로 약 64분, 54.0km</p>
-          <p class="desc">2027년 1월 9일부터 1월 31일까지 축제가 열립니다. 12월 26일에는 선등거리와 실내얼음조각광장이 먼저 문을 엽니다. 얼음낚시와 눈썰매로 유명한 겨울 대표 축제입니다.</p>
+          <p class="desc">2027년 1월 9일부터 31일까지 축제가 열리고, 12월 26일에는 선등거리와 실내얼음조각광장이 먼저 문을 엽니다. 얼음낚시와 눈썰매로 유명한 겨울 축제입니다.</p>
           <a class="map" href="https://map.kakao.com/link/search/화천산천어축제" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
       </div>
+        </div>
+      </details>
 
       <details class="searchable" data-keywords="산책로 오양사 오양골길 봄내길 백양리역 출렁다리 물깨말정원 걷기">
         <summary><span class="ico">🥾</span><span class="label">숙소 앞 산책로와 강촌 나들이</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">숙소 앞 산책로</p>
-          <p>오양골길을 따라 오양사 방향으로 걸으시면 차 소음 없이 한적한 숲길과 꽃길이 이어집니다.</p>
+          <p>오양골길을 따라 오양사 쪽으로 걸으시면 차 소리 없이 한적한 숲길과 꽃길이 이어집니다.</p>
           <p class="item-t">강촌 나들이</p>
-          <p>옛 백양리역과 봄내길 5코스는 북한강을 따라 걷는 코스로 차로 5~10분 거리입니다. 강촌 출렁다리와 물깨말정원은 기찻길을 따라 걷는 산책 공원입니다.</p>
+          <p>옛 백양리역과 봄내길 5코스는 북한강을 따라 걷는 길이고 차로 5~10분 거리입니다. 강촌 출렁다리와 물깨말정원은 기찻길을 따라 걸을 수 있는 공원입니다.</p>
           <img class="ph" src="images/08-walk.jpg" alt="숙소 앞 산책로" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
@@ -762,13 +908,16 @@
 
     <section class="sec">
       <h2><span class="ico">🍽️</span>주변 맛집과 카페</h2>
-      <p class="subhead">차로 15분 안팎의 식당과 카페입니다</p>
+
+      <details class="searchable" data-keywords="맛집 식당 카페 밥집 국물 고기 커피 맛있는집">
+        <summary><span class="ico">🍚</span><span class="label">식당과 카페</span><span class="hint">차로 15분 안팎</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
       <div class="cards">
         <article class="card" data-keywords="맛집 식당 닭갈비 강촌토종닭갈비 고기 점심 저녁">
           <img src="images/food-dakgalbi.jpg" alt="강촌토종닭갈비" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>강촌토종닭갈비</h3>
           <p class="meta">차로 약 9분, 10:00~21:30</p>
-          <p class="desc">30년 넘게 이어온 강촌 닭갈비집입니다. 자극적이지 않고 슴슴한 간에 채소와 닭갈비 양이 넉넉하고, 가게 앞 주차도 편합니다.</p>
+          <p class="desc">30년 넘게 이어온 강촌 닭갈비집입니다. 간이 세지 않고 담백한 편에 양도 넉넉합니다. 가게 앞에 차를 세우기도 편합니다.</p>
           <a class="map" href="https://place.map.kakao.com/15306250" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -776,7 +925,7 @@
           <img src="images/food-toenmaru.jpg" alt="툇마루" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>툇마루</h3>
           <p class="meta">차로 약 11분, 10:00~20:00</p>
-          <p class="desc">산채비빔밥과 청국장 등 정갈한 한식 한 상을 편안하게 즐기기 좋은 식당입니다.</p>
+          <p class="desc">산채비빔밥과 청국장을 내는 한식집입니다. 정갈하게 한 상 차려 먹기 좋습니다.</p>
           <a class="map" href="https://place.map.kakao.com/8569709" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -784,7 +933,7 @@
           <img src="images/food-sundubu.jpg" alt="최가네진순두부" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>최가네진순두부</h3>
           <p class="meta">차로 약 14분, 09:00~16:00, 화요일 휴무</p>
-          <p class="desc">100% 국산콩 순두부와 돌솥밥이 기본으로 나오는 강촌 아침과 점심 인기 맛집입니다.</p>
+          <p class="desc">100% 국산콩 순두부에 돌솥밥이 같이 나옵니다. 아침이나 점심에 들르기 좋은 곳입니다.</p>
           <a class="map" href="https://place.map.kakao.com/644095618" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -792,7 +941,7 @@
           <img src="images/cafe-1939.jpg" alt="THE 1939" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>THE 1939</h3>
           <p class="meta">차로 약 8분, 평일 11:00~18:30 / 주말 10:45~19:30</p>
-          <p class="desc">강촌역 근처의 아늑한 자연 뷰 카페입니다. 무료 주차가 됩니다.</p>
+          <p class="desc">강촌역 근처 카페입니다. 창으로 자연이 훤히 보이고 주차는 무료입니다.</p>
           <a class="map" href="https://place.map.kakao.com/2135419629" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
 
@@ -808,14 +957,16 @@
           <img src="images/cafe-gyogyo.jpg" alt="교교커피" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <h3>교교커피</h3>
           <p class="meta">차로 약 14분, 평일 10:00~16:00 / 주말 10:00~18:00, 수요일 휴무</p>
-          <p class="desc">서천리 쪽 조용하고 모던한 로스터리 카페입니다. 테라스와 반려동물 동반, 전용 무료 주차가 됩니다.</p>
+          <p class="desc">서천리 쪽 로스터리 카페입니다. 테라스가 있고 반려동물과 함께 가실 수 있으며 주차는 무료입니다.</p>
           <a class="map" href="https://place.map.kakao.com/311448101" target="_blank" rel="noopener">카카오맵에서 보기</a>
         </article>
       </div>
+        </div>
+      </details>
     </section>
 
     <section class="contact">
-      <p>궁금한 점은 <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡</a>이나 <a href="tel:01099778214"><span class="nw">010-9977-8214</span></a>로 편하게 연락 주세요.</p>
+      <p>궁금한 점은 <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡</a>이나 <a href="tel:01099778214"><span class="nw">010-9977-8214</span></a>로 연락 주세요.</p>
       <p class="foot">
         브루조아 글램핑&amp;카라반<br />
         강원특별자치도 춘천시 남산면 오양골길 128<br />
@@ -850,7 +1001,6 @@
       var empty = document.getElementById('noResult');
       var details = Array.prototype.slice.call(document.querySelectorAll('details.searchable'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-      var subs = Array.prototype.slice.call(document.querySelectorAll('.subhead'));
       var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
       var initialOpen = details.map(function (d) { return d.open; });
 
@@ -866,7 +1016,6 @@
           d.open = initialOpen[i];
         });
         cards.forEach(function (c) { c.hidden = false; });
-        subs.forEach(function (p) { p.hidden = false; });
         secs.forEach(function (s) { s.hidden = false; });
         empty.hidden = true;
         clearBtn.hidden = true;
@@ -879,23 +1028,35 @@
 
         details.forEach(function (d) {
           var hit = hay(d).indexOf(q) !== -1;
-          d.hidden = !hit;
-          d.open = hit;
-          if (hit) any = true;
+          var grid = d.querySelector('.cards');
+          var inner = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+
+          if (!inner.length) {
+            d.hidden = !hit;
+            d.open = hit;
+            if (hit) any = true;
+            return;
+          }
+
+          var cardHits = inner.map(function (c) { return hay(c).indexOf(q) !== -1; });
+          var shown = cardHits.some(Boolean);
+
+          if (shown) {
+            inner.forEach(function (c, i) { c.hidden = !cardHits[i]; });
+          } else if (hit) {
+            inner.forEach(function (c) { c.hidden = false; });
+          } else {
+            d.hidden = true;
+            d.open = false;
+            return;
+          }
+          d.hidden = false;
+          d.open = true;
+          any = true;
         });
-        cards.forEach(function (c) {
-          var hit = hay(c).indexOf(q) !== -1;
-          c.hidden = !hit;
-          if (hit) any = true;
-        });
-        subs.forEach(function (p) {
-          var grid = p.nextElementSibling;
-          if (!grid || !grid.classList.contains('cards')) return;
-          var shown = Array.prototype.some.call(grid.querySelectorAll('.card'), function (c) { return !c.hidden; });
-          p.hidden = !shown;
-        });
+
         secs.forEach(function (s) {
-          var kids = s.querySelectorAll('details.searchable, .card');
+          var kids = s.querySelectorAll('details.searchable');
           if (!kids.length) return;
           var visible = Array.prototype.some.call(kids, function (k) { return !k.hidden; });
           s.hidden = !visible;
