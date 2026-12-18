@@ -18,36 +18,35 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      /* ── color tokens ── */
+      /* ── color tokens (minimal monochrome) ── */
       --bg: #ffffff;
-      --surface: #f6f6f7;
-      --surface-strong: #eef0f2;
+      --surface: #f7f7f8;
+      --surface-strong: #ededf0;
       --ink: #111111;
       --body: #2c2e33;
-      --sub: #717680;
+      --sub: #6b7280;
       --muted: #9ca3af;
-      --underline: #e5e7eb;
-      --brand: #2e5a6b;
-      --brand-soft: rgba(46, 90, 107, 0.07);
+      --line: #eceef1;
+      --underline: #d1d5db;
       --scrim: rgba(0, 0, 0, 0.92);
 
       /* ── type scale ── */
-      --fs-title: 25px;
+      --fs-title: 24px;
       --fs-title-lg: 26px;
-      --fs-h2: 17.5px;
-      --fs-step: 17px;
-      --fs-body: 16px;
+      --fs-h2: 16.5px;
+      --fs-step: 16px;
+      --fs-body: 15.5px;
       --fs-sub: 14.5px;
-      --fs-label: 14px;
+      --fs-label: 13.5px;
 
-      --lh-title: 1.3;
+      --lh-title: 1.32;
       --lh-h2: 1.45;
-      --lh-body: 1.75;
-      --lh-sub: 1.6;
+      --lh-body: 1.72;
+      --lh-sub: 1.58;
       --lh-label: 1.4;
 
       --ls-title: -0.03em;
-      --ls-h2: -0.025em;
+      --ls-h2: -0.02em;
       --ls-body: -0.015em;
       --ls-label: -0.01em;
 
@@ -60,8 +59,8 @@
       --sp-6: 20px;
       --sp-7: 24px;
       --sp-8: 32px;
-      --sp-9: 42px;
-      --sp-10: 56px;
+      --sp-9: 40px;
+      --sp-10: 48px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -87,7 +86,7 @@
     .page {
       max-width: 600px;
       margin: 0 auto;
-      padding: var(--sp-9) 22px 96px;
+      padding: var(--sp-9) 22px 88px;
     }
 
     /* ── header ── */
@@ -102,14 +101,14 @@
       color: var(--sub);
     }
     .brand img {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       object-fit: cover;
       display: block;
     }
     h1 {
-      margin-top: var(--sp-6);
+      margin-top: var(--sp-5);
       font-size: var(--fs-title);
       line-height: var(--lh-title);
       font-weight: 700;
@@ -117,26 +116,26 @@
       color: var(--ink);
     }
     .lead {
-      margin-top: var(--sp-4);
+      margin-top: var(--sp-3);
       font-size: var(--fs-sub);
-      line-height: var(--lh-body);
+      line-height: var(--lh-sub);
       letter-spacing: var(--ls-body);
       color: var(--sub);
     }
 
     /* ── brief card ── */
     .brief {
-      margin-top: var(--sp-5);
-      padding: var(--sp-2) var(--sp-6);
-      border-radius: 16px;
+      margin-top: var(--sp-7);
+      padding: var(--sp-3) var(--sp-5);
+      border-radius: 14px;
       background: var(--surface);
     }
     .brow {
       display: grid;
-      grid-template-columns: 52px minmax(0, 1fr);
-      gap: var(--sp-4);
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: var(--sp-3);
       align-items: baseline;
-      padding: var(--sp-3) 0;
+      padding: 7px 0;
     }
     .brow .bk {
       font-size: var(--fs-sub);
@@ -151,41 +150,36 @@
       font-weight: 500;
       color: var(--ink);
     }
-    .brow .bv.time {
-      font-size: var(--fs-h2);
-      font-weight: 700;
-      letter-spacing: var(--ls-h2);
-    }
     .brow a { color: var(--ink); text-decoration: none; }
 
     /* ── manner time band ── */
     .manner {
-      margin-top: var(--sp-5);
-      padding: var(--sp-4) var(--sp-5);
+      margin-top: var(--sp-3);
+      padding: 13px var(--sp-5);
       border-radius: 12px;
-      background: var(--brand-soft);
+      background: var(--surface);
       font-size: var(--fs-sub);
-      line-height: 1.7;
+      line-height: var(--lh-sub);
       letter-spacing: var(--ls-body);
-      color: var(--body);
+      color: var(--sub);
     }
     .manner b {
-      font-weight: 700;
-      letter-spacing: var(--ls-h2);
-      color: var(--brand);
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
     }
 
     /* ── search ── */
     .search {
       position: relative;
-      margin-top: var(--sp-8);
+      margin-top: var(--sp-7);
     }
     .search input {
       width: 100%;
-      height: 50px;
-      padding: 0 46px;
+      height: 46px;
+      padding: 0 42px;
       border: 0;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--surface);
       font: inherit;
       font-size: var(--fs-body);
@@ -201,17 +195,17 @@
     input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
     .search-ico {
       position: absolute;
-      left: 17px;
+      left: 15px;
       top: 50%;
-      width: 17px;
-      height: 17px;
-      margin-top: -8.5px;
-      color: var(--brand);
+      width: 16px;
+      height: 16px;
+      margin-top: -8px;
+      color: var(--sub);
       pointer-events: none;
     }
     .q-clear {
       position: absolute;
-      right: 10px;
+      right: 8px;
       top: 50%;
       width: 30px;
       height: 30px;
@@ -234,16 +228,17 @@
 
     /* ── sections ── */
     .sec { margin-top: var(--sp-10); }
-    .sec:first-of-type { margin-top: var(--sp-9); }
+    .sec:first-of-type { margin-top: var(--sp-8); }
     h2 {
       display: flex;
       align-items: baseline;
-      gap: var(--sp-2);
+      gap: 6px;
+      margin-bottom: var(--sp-2);
       font-size: var(--fs-label);
       line-height: var(--lh-label);
       font-weight: 600;
       letter-spacing: var(--ls-label);
-      color: var(--brand);
+      color: var(--sub);
     }
     h2 .ico { flex: 0 0 auto; font-size: var(--fs-label); }
     .subhead {
@@ -257,12 +252,16 @@
     .sec > .subhead:first-of-type { margin-top: var(--sp-7); }
 
     /* ── accordion rows ── */
-    details { border: 0; }
+    details {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    details:last-of-type { border-bottom: 0; }
     summary {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--sp-3);
-      padding: var(--sp-6) 0 0;
+      padding: var(--sp-5) 0;
       list-style: none;
       cursor: pointer;
       font-size: var(--fs-h2);
@@ -274,27 +273,22 @@
     }
     summary::-webkit-details-marker { display: none; }
     summary:focus-visible {
-      outline: 2px solid var(--brand-soft);
+      outline: 2px solid var(--surface-strong);
       outline-offset: 4px;
       border-radius: 4px;
     }
     summary .ico {
       flex: 0 0 auto;
-      width: 24px;
+      width: 22px;
       text-align: center;
     }
     summary .label {
       flex: 0 1 auto;
-      text-decoration: underline;
-      text-decoration-color: var(--underline);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 5px;
     }
-    summary:hover .label { text-decoration-color: var(--muted); }
     summary .hint {
       flex: 0 1 auto;
-      font-size: var(--fs-sub);
-      font-weight: 500;
+      font-size: var(--fs-label);
+      font-weight: 400;
       letter-spacing: var(--ls-body);
       color: var(--sub);
       white-space: nowrap;
@@ -314,12 +308,12 @@
     }
 
     .body {
-      padding: var(--sp-5) 0 var(--sp-7) 32px;
+      padding: 2px 0 var(--sp-7) 0;
       font-size: var(--fs-body);
       line-height: var(--lh-body);
       letter-spacing: var(--ls-body);
       color: var(--body);
-      animation: reveal 0.26s ease both;
+      animation: reveal 0.22s ease both;
     }
     @keyframes reveal {
       from { opacity: 0; transform: translateY(-3px); }
@@ -360,22 +354,22 @@
       color: var(--ink);
     }
     .step-t .num {
-      flex: 0 0 22px;
-      width: 22px;
-      height: 22px;
+      flex: 0 0 21px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 22px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 21px;
       text-align: center;
       letter-spacing: 0;
     }
     .step > p { margin-top: var(--sp-3); }
 
     /* ── key value rows ── */
-    .kv { margin-top: var(--sp-4); }
+    .kv { margin-top: var(--sp-3); }
     .kv .row {
       display: flex;
       align-items: baseline;
@@ -390,9 +384,9 @@
     .kv .v {
       flex: 0 0 auto;
       text-align: right;
-      font-weight: 700;
-      font-size: var(--fs-body);
-      letter-spacing: var(--ls-h2);
+      font-weight: 600;
+      font-size: var(--fs-sub);
+      letter-spacing: var(--ls-body);
       color: var(--ink);
       white-space: nowrap;
     }
@@ -559,13 +553,13 @@
     <p class="lead">도착하시면 안내실에서 체크인하고 바로 객실로 들어가시면 됩니다. 입실 전에 한 번 읽어 두시면 좋은 내용을 이 한 장에 담았습니다.</p>
 
     <div class="brief">
-      <div class="brow"><span class="bk">입실</span><span class="bv time">오후 3시</span></div>
-      <div class="brow"><span class="bk">퇴실</span><span class="bv time">오전 11시</span></div>
+      <div class="brow"><span class="bk">입실</span><span class="bv">오후 3시</span></div>
+      <div class="brow"><span class="bk">퇴실</span><span class="bv">오전 11시</span></div>
       <div class="brow"><span class="bk">주소</span><span class="bv">강원특별자치도 춘천시 남산면 오양골길 125</span></div>
       <div class="brow"><span class="bk">안내실</span><span class="bv"><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a>, <a href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">네이버 톡톡</a></span></div>
     </div>
 
-    <p class="manner"><b>매너타임 밤 10시</b> 다른 객실도 쉬는 시간이에요. 대화 소리와 음악은 조금만 낮춰 주세요.</p>
+    <p class="manner"><b>매너타임 밤 10시</b> 다른 객실도 쉬는 시간입니다. 대화 소리와 음악은 조금만 낮춰 주시기 바랍니다.</p>
 
     <div class="search" role="search">
       <svg class="search-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -589,22 +583,22 @@
             <div class="step">
               <p class="step-t"><span class="num">2</span>안내실에서 체크인</p>
               <p>오후 3시에 맞춰 안내실로 오셔서 체크인하시면 됩니다. 도어락이나 열쇠는 따로 없어서 체크인한 뒤 바로 객실로 들어가시면 됩니다. 현장 결제가 필요하신 경우, 바베큐 쿠폰과 리뷰 작성 세트 확인, 낚시대 대여도 안내실에서 함께 챙겨 드립니다.</p>
-              <p>매점은 안내실과 따로 떨어진 별도 공간입니다. 셀프바 반찬과 장작, 술과 음료는 매점에서 사 오시면 됩니다.</p>
+              <p>매점은 안내실과 따로 떨어진 별도 공간입니다. 셀프바 반찬과 장작, 생수, 술과 음료는 매점에서 이용하실 수 있습니다.</p>
             </div>
 
             <div class="step">
               <p class="step-t"><span class="num">3</span>일찍 도착하셨다면</p>
-              <p>차를 미리 세워 두시고 계곡이나 잔디 운동장에서 시간을 보내셔도 괜찮습니다. 얼리체크인과 레이트체크아웃은 그날 청소 일정과 예약 상황에 따라 달라지니, 필요하시면 <span class="nw">010-9977-8214</span>로 먼저 전화 주세요.</p>
+              <p>차를 미리 세워 두시고 계곡이나 잔디 운동장에서 시간을 보내셔도 괜찮습니다. 얼리체크인과 레이트체크아웃은 그날 청소 일정과 예약 상황에 따라 달라지니, 필요하시면 <span class="nw">010-9977-8214</span>로 먼저 전화 주시기 바랍니다.</p>
             </div>
 
             <div class="step">
               <p class="step-t"><span class="num">4</span>퇴실은 오전 11시</p>
-              <p>분리수거장은 세척실 옆, 안내실과 세척실 사이에 있습니다. 버리실 쓰레기는 이곳에 두고 나가시면 됩니다. 나가시기 전에 궁금한 점이 있으면 안내실로 오시거나 전화 주세요.</p>
+              <p>분리수거장은 세척실 옆, 안내실과 세척실 사이에 있습니다. 버리실 쓰레기는 이곳에 두고 나가시면 됩니다. 나가시기 전에 궁금한 점이 있으면 안내실로 오시거나 전화 주시기 바랍니다.</p>
             </div>
 
             <div class="step">
               <p class="step-t"><span class="num">5</span>밤 10시부터 매너타임</p>
-              <p>다른 객실도 쉬고 있는 시간입니다. 대화 소리와 음악을 조금만 낮춰 주시면 다 같이 편히 쉴 수 있어요. 바베큐와 불멍도 이 시간에는 소리가 크지 않게 즐겨 주세요.</p>
+              <p>다른 객실도 쉬고 있는 시간입니다. 대화 소리와 음악을 조금만 낮춰 주시면 다 같이 편히 쉬실 수 있습니다. 바베큐와 불멍도 이 시간에는 소리가 크지 않게 즐겨 주시기 바랍니다.</p>
             </div>
           </div>
         </div>
@@ -628,12 +622,12 @@
 
           <p class="qa"><b>Q. 식기류는 준비되어 있나요?</b><span>객실마다 코펠과 기본 식기가 다 갖춰져 있습니다.</span></p>
 
-          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월 이상부터 추가요금이 붙습니다. 현장에서 결제하시면 됩니다.</span>
+          <p class="qa"><b>Q. 인원이 늘거나 당일에 바뀌면 추가요금이 있나요?</b><span>36개월부터 추가요금이 붙습니다. 현장에서 결제하시면 됩니다.</span>
             <span class="kv">
               <span class="row"><span class="k">카라반, 펜션 1인</span><span class="v">2만 원</span></span>
               <span class="row"><span class="k">글램핑 1인</span><span class="v">1만 원</span></span>
             </span>
-            <span><strong>36개월이 갓 지난 아이는 별도 추가요금 없이 무료로 받고 있습니다.</strong> 객실 추가 인원비를 내셨다면 바베큐는 따로 돈을 받지 않습니다. 최대 인원 안에서 1~2명 정도 바뀌는 건 당일 안내실에 말씀해 주시고, 직계가족이라 정원을 넘기셔야 하면 <span class="nw">010-9977-8214</span>로 미리 연락 주세요.</span></p>
+            <span><strong>다만 딱 36개월이신 아이는 별도 추가요금 없이 무료로 이용하실 수 있습니다.</strong> 객실 추가 인원비를 내셨다면 바베큐 시설과 셀프바 이용은 별도 비용 없이 무료이며, 바베큐 세트(고기) 인원 추가는 1인 25,000원입니다. 최대 인원 안에서 1~2명 정도 바뀌는 건 당일 안내실에 말씀해 주시고, 직계가족이라 정원을 넘기셔야 하면 <span class="nw">010-9977-8214</span>로 미리 연락 주시기 바랍니다.</span></p>
 
           <p class="qa"><b>Q. 입실 당일 택배나 장보기를 미리 보내도 되나요?</b><span>입실하는 날 도착하게 주문하시면 안내실에서 받아 두겠습니다. 주소는 강원특별자치도 춘천시 남산면 오양골길 125 브루조아입니다.</span></p>
 
@@ -656,7 +650,7 @@
           <p>식당 사정에 따라 10~30분쯤 늦게 나갈 수 있습니다. 3인 이상이시거나 고기를 더 드실 생각이면 <span class="nw">010-9977-8214</span>로 미리 문자나 전화 주세요. 맞춰 준비해 두겠습니다.</p>
 
           <p class="item-t">숯불과 그릴</p>
-          <p>글램핑은 데크의 숯불에서, 카라반은 수영장 옆 안방그릴에서 구워 드시면 됩니다. 비 오는 날에도 글램핑 데크는 가림막이 있어 바베큐를 하실 수 있습니다.</p>
+          <p>글램핑은 데크의 숯불에서, 카라반은 개별 온수풀 옆 실내 바베큐 식사 공간(안방그릴)이나 야외 공간에서 구워 드시면 됩니다. 비 오는 날에도 글램핑 데크는 가림막이 있어 바베큐를 하실 수 있습니다.</p>
           <div class="kv">
             <div class="row"><span class="k">숯 추가 (1kg)</span><span class="v">1만 원</span></div>
             <div class="row"><span class="k">연박 다음 날 새 숯</span><span class="v">2만 원</span></div>
@@ -665,9 +659,9 @@
           <p class="item-t">외부 음식 반입</p>
           <p>바베큐 세트를 받으셔도 나머지 고기와 음식, 간식, 술은 직접 사 오셔도 됩니다. 다만 야외 계곡 식당을 쓰실 때는 외부 음식 반입이 불가합니다.</p>
 
-          <p class="item-t">매점 셀프바와 주류</p>
-          <p>매점은 안내실과 따로 있는 공간입니다. 밑반찬과 조미료, 쌈채소는 매점 셀프바에서 <strong>밤 10시까지 무한 리필</strong>로 가져가실 수 있습니다. 고추와 깻잎, 쌈무, 마늘은 그날 준비량에 따라 다르니 챙겨 오시는 편이 좋습니다.</p>
-          <p>매점에서 소주와 맥주, 무알콜맥주를 팔고 있습니다. 다른 술이나 음료는 미리 사 오시면 됩니다.</p>
+          <p class="item-t">매점 셀프바와 생수, 주류</p>
+          <p>매점은 안내실과 따로 있는 공간입니다. 매점에는 정수기가 구비되어 있고 페트병 생수도 판매하고 있습니다. 밑반찬과 조미료, 쌈채소는 매점 셀프바에서 <strong>밤 10시까지 무한 리필</strong>로 가져가실 수 있습니다. 고추와 깻잎, 쌈무, 마늘은 그날 준비량에 따라 다르니 챙겨 오시는 편이 좋습니다.</p>
+          <p>매점에서 생수와 소주, 맥주, 무알콜맥주를 팔고 있습니다. 다른 술이나 음료는 미리 사 오시면 됩니다.</p>
         </div>
       </details>
 
@@ -681,18 +675,18 @@
             <div class="row"><span class="k">미온수 35℃ 1박</span><span class="v">5만 9천 원</span></div>
             <div class="row"><span class="k">미온수 35℃ 2박</span><span class="v">8만 9천 원</span></div>
           </div>
-          <p>32℃는 아이들 물놀이에 좋고, 35℃는 쌀쌀할 때 어른이 따뜻하게 들어가시기 좋습니다. 신청하지 않으시면 냉수로 나갑니다.</p>
-          <p>지하수를 데우는 데 <strong>24~48시간</strong>이 걸려서 <strong>하루 전까지는 신청하셔야</strong> 합니다. 당일에는 온도를 바꾸거나 물을 갈아 드리기 어렵습니다.</p>
-          <p>수시로 수중 청소와 수질 관리를 하고 있습니다. <strong>튜브 대여는 하지 않으니</strong> 필요하시면 챙겨 오세요. 초등 저학년은 튜브 없이도 놀 수 있는 수심입니다.</p>
+          <p>3시 입실 시 바로 이용하실 수 있으며, 32℃는 아이들 물놀이에 좋고 35℃는 쌀쌀할 때 어른이 따뜻하게 들어가시기 좋습니다. 신청하지 않으시면 냉수로 나갑니다.</p>
+          <p>지하수를 데우는 데 <strong>24~48시간</strong>이 걸려서 <strong>하루 전까지는 신청하셔야</strong> 합니다. 35℃ 신청이나 온도 변경은 미리 말씀해 주셔야 하며, 추가 비용은 현장에서 결제하시면 됩니다. 당일에는 온도를 바꾸거나 물을 갈아 드리기 어렵습니다.</p>
+          <p>수영장 전용 여과·살균 시스템으로 매일 정화하여 수질을 관리하고 있습니다. <strong>튜브 대여는 하지 않으니</strong> 필요하시면 챙겨 오시기 바랍니다. 초등 저학년은 튜브 없이도 놀 수 있는 수심입니다.</p>
           <img class="ph" src="images/09-pool.jpg" alt="카라반 온수풀" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/01-tube.jpg" alt="온수풀 튜브" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
       </details>
 
-      <details class="searchable" data-keywords="야외 수영장 여름 물놀이 6월 8월 복장">
+      <details class="searchable" data-keywords="야외 수영장 여름 물놀이 5월 6월 8월 복장">
         <summary><span class="ico">🌊</span><span class="label">야외 수영장 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>야외 수영장은 <strong>6월 1일부터 8월 31일까지</strong> 문을 엽니다. 입실하신 뒤부터 오후 6시까지 쓰실 수 있고, 수영복이든 간편복이든 괜찮습니다. 날씨에 따라 기간과 시간은 조금씩 달라집니다.</p>
+          <p>야외 수영장은 <strong>5월 말부터 8월 말까지</strong> 운영합니다. 입실하신 뒤부터 오후 6시~7시경까지 이용하실 수 있고, 수영복이나 간편복 모두 괜찮습니다. 날씨와 시즌에 따라 기간과 시간은 달라질 수 있습니다.</p>
         </div>
       </details>
 
@@ -773,11 +767,11 @@
     <section class="sec">
       <h2><span class="ico">🔑</span>객실별 입실 안내</h2>
 
-      <details class="searchable" data-keywords="카라반 101 110 온수풀 안방그릴 주차">
+      <details class="searchable" data-keywords="카라반 101 110 온수풀 안방그릴 바베큐 주차">
         <summary><span class="ico">🚐</span><span class="label">신축 풀카라반 (101~110동)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">인원과 구성</p>
-          <p>기준 2인, 최대 5인이고 독채로 씁니다. 객실마다 온수풀과 실내 안방그릴 식사 공간, 화로대가 있습니다.</p>
+          <p>기준 2인, 최대 5인이고 독채로 씁니다. 객실마다 개별 온수풀과 수영장 옆 실내 바베큐 식사 공간(안방그릴), 야외 바베큐 공간, 화로대가 있습니다.</p>
           <p class="item-t">비품과 주차</p>
           <p>수건과 일회용 칫솔, 치약, 식기가 준비되어 있고 각 동 옆에 차 한 대를 세우실 수 있습니다.</p>
         </div>
@@ -791,14 +785,14 @@
           <p class="item-t">조아방과 사랑방</p>
           <p>각각 기준 2인, 최대 4인이고 침실 1, 침대 1, 욕실 1에 실내 자쿠지가 있습니다.</p>
           <p class="item-t">조아 사랑방</p>
-          <p>두 방을 이어 쓰는 구조로 기준 4인, 최대 8인이고 자쿠지와 욕실이 각각 2개씩입니다.</p>
+          <p>두 방을 이어 쓰는 구조로 기준 4인, 최대 8인이고 침실 2, 침대 2, 욕실 2, 실내 자쿠지 2개가 있습니다.</p>
           <p class="item-t">비품과 주차</p>
           <p>수건과 칫솔, 치약, 식기가 준비되어 있고 객실 옆에 세우시면 됩니다.</p>
         </div>
       </details>
 
       <details class="searchable" data-keywords="글램핑 1 7 주차 화장실 샤워실 수건">
-        <summary><span class="ico">⛺</span><span class="label">감성 글램핑 (1~7번)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <summary><span class="ico">⛺</span><span class="label">감성 글램핑 (1~7동)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">인원과 구성</p>
           <p>기준 2인, 최대 6인입니다. 더블 침대 2개와 야외 바베큐 데크가 있고, 바닥 난방과 온풍기, 난로가 준비되어 있습니다.</p>
