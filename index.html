@@ -94,14 +94,17 @@
       color: var(--sub);
     }
 
-    /* compact 4-column time summary */
+    /* single core info card */
+    .info {
+      margin-top: 18px;
+      padding: 16px 14px 14px;
+      border-radius: 20px;
+      background: var(--surface);
+    }
     .times {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: 18px;
-      padding: 12px 6px 11px;
-      border-radius: 20px;
-      background: var(--surface);
+      padding: 2px 0 2px;
     }
     .time {
       min-width: 0;
@@ -134,24 +137,12 @@
       letter-spacing: -0.005em;
       color: var(--muted);
     }
-
-    /* address box + actions */
     .addr {
-      margin-top: 10px;
-      padding: 16px 16px 14px;
-      border-radius: 20px;
-      background: var(--surface);
-    }
-    .addr .al {
-      font-size: 12.5px;
-      font-weight: 650;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      color: var(--sub);
+      margin-top: 16px;
+      padding: 0 4px;
     }
     .addr .av {
-      margin-top: 4px;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       line-height: 1.45;
       letter-spacing: -0.025em;
@@ -161,7 +152,7 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: 14.5px;
       line-height: 1.4;
     }
@@ -180,7 +171,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .btn {
       display: flex;
@@ -210,69 +201,6 @@
     }
     .btn-map:active { background: #2b74e0; }
     .btn-map:focus-visible { outline: 2px solid #a9cafc; outline-offset: 2px; }
-
-    /* place comparison */
-    .compare-t {
-      margin: 26px 2px 0;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.35;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .compare-s {
-      margin: 3px 2px 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      letter-spacing: -0.015em;
-      color: var(--sub);
-    }
-    .compare {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .place {
-      padding: 16px 14px 16px;
-      border-radius: 20px;
-      background: var(--surface);
-      min-width: 0;
-    }
-    .place-h {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .place h3 {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .place .tag {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--bg);
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.005em;
-      color: var(--sub);
-      white-space: nowrap;
-    }
-    .place .items { margin-top: 10px; }
-    .place .items span {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.5;
-      letter-spacing: -0.015em;
-      color: var(--body);
-    }
-    .place .items span + span { margin-top: 4px; }
 
     /* search */
     .search {
@@ -331,36 +259,6 @@
       color: var(--sub);
     }
 
-    /* quick jump */
-    .quick {
-      display: flex;
-      gap: 7px;
-      margin: 10px calc(var(--pad) * -1) 0;
-      padding: 0 var(--pad) 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .quick::-webkit-scrollbar { display: none; }
-    .qbtn {
-      flex: 0 0 auto;
-      height: 38px;
-      padding: 0 15px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--body);
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .qbtn:active { background: var(--surface-2); }
-    .qbtn:focus-visible { outline: 2px solid #c5cad2; outline-offset: 2px; }
-
     /* sections */
     .sec { margin-top: 40px; }
     h2 {
@@ -396,15 +294,8 @@
     summary::-webkit-details-marker { display: none; }
     summary:focus-visible { outline: 2px solid #c5cad2; outline-offset: -2px; border-radius: 20px; }
     summary .ico {
-      flex: 0 0 36px;
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      background: var(--bg);
-      font-size: 17px;
+      flex: 0 0 auto;
+      font-size: 18px;
       line-height: 1;
     }
     summary .label {
@@ -463,11 +354,8 @@
     .body > p.item-t:first-child { margin-top: 0; }
     .body > p.item-t + * { margin-top: 6px; }
 
-    /* soft white note inside a surface card */
+    /* quiet note inside an accordion (no box) */
     .note {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--bg);
       font-size: 14.5px;
       line-height: 1.62;
       letter-spacing: -0.015em;
@@ -475,35 +363,27 @@
     }
     .note b {
       display: block;
-      margin-bottom: 3px;
-      font-size: 12px;
-      font-weight: 700;
+      margin-bottom: 2px;
+      font-size: 12.5px;
+      font-weight: 650;
       line-height: 1.5;
       letter-spacing: -0.005em;
       color: var(--sub);
     }
 
-    /* dark spotlight callout */
+    /* emphasized lead line (no box) */
     .call {
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 14.5px;
-      line-height: 1.55;
-      letter-spacing: -0.015em;
-      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.62;
+      letter-spacing: -0.018em;
+      font-weight: 650;
+      color: var(--ink);
     }
-    .call strong, .call b { color: #ffffff; font-weight: 700; }
-    .qa .call { margin-top: 8px; }
+    .call strong, .call b { color: var(--ink); font-weight: 750; }
 
-    /* timeline steps */
-    .steps { display: grid; gap: 8px; }
-    .step {
-      padding: 15px 16px 16px;
-      border-radius: 16px;
-      background: var(--bg);
-    }
+    /* timeline steps (spacing only) */
+    .steps { display: grid; gap: 26px; }
+    .step { padding: 0; }
     .step-h {
       display: flex;
       align-items: baseline;
@@ -534,23 +414,18 @@
     }
     .step > .step-h + p { margin-top: 6px; }
 
-    /* price / value rows without lines */
-    .kv {
-      border-radius: 14px;
-      background: var(--bg);
-      overflow: hidden;
-    }
+    /* price / value rows without lines or boxes */
+    .kv { margin-top: 6px; }
     .kv .row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 14px;
+      padding: 3px 2px;
       font-size: 14.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       letter-spacing: -0.015em;
     }
-    .kv .row:nth-child(even) { background: var(--surface); }
     .kv .k { flex: 1 1 auto; min-width: 0; color: var(--sub); font-weight: 500; }
     .kv .v {
       flex: 0 0 auto;
@@ -562,14 +437,10 @@
     }
     .qa .kv { margin-top: 8px; }
 
-    /* FAQ mini cards */
-    .qa {
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--bg);
-    }
-    .qa + .qa { margin-top: 8px; }
-    .qa > * + * { margin-top: 6px; }
+    /* FAQ blocks (spacing only) */
+    .qa { padding: 0; }
+    .qa + .qa { margin-top: 26px; }
+    .qa > * + * { margin-top: 5px; }
     .qa .q {
       font-size: 15.5px;
       font-weight: 750;
@@ -599,18 +470,13 @@
       color: var(--sub);
     }
 
-    /* place / food cards */
+    /* place / food entries (spacing only) */
     .cards {
       display: grid;
-      gap: 10px;
+      gap: 26px;
       margin-top: 0;
     }
-    .card {
-      padding: 0 0 16px;
-      border-radius: 18px;
-      background: var(--bg);
-      overflow: hidden;
-    }
+    .card { padding: 0; }
     .card img {
       display: block;
       width: 100%;
@@ -619,7 +485,7 @@
       background: var(--surface-2);
       cursor: zoom-in;
     }
-    .card .cbody { padding: 14px 16px 0; }
+    .card .cbody { padding: 12px 2px 0; }
     .card h3 {
       font-size: 17px;
       font-weight: 750;
@@ -647,7 +513,7 @@
       margin-top: 11px;
       padding: 8px 13px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--bg);
       font-size: 12.5px;
       font-weight: 650;
       letter-spacing: -0.01em;
@@ -656,7 +522,7 @@
       text-decoration: none;
     }
     .card .map:active { background: var(--surface-2); }
-    .card.noimg { padding: 16px; }
+    .card.noimg { padding: 0; }
     .card.noimg .cbody { padding: 0; }
 
     /* footer box */
@@ -706,11 +572,12 @@
 
     @media (max-width: 360px) {
       :root { --pad: 16px; }
-      .times { padding: 11px 4px 10px; }
+      .info { padding: 14px 12px 12px; }
+      .times { padding: 2px 0; }
       .time .tl { font-size: 11px; }
       .btn { padding: 0 4px; font-size: 13px; }
-      summary { padding: 13px 14px; gap: 9px; }
-      summary .ico { flex-basis: 32px; width: 32px; height: 32px; border-radius: 10px; font-size: 15px; }
+      summary { padding: 14px 14px; gap: 9px; }
+      summary .ico { font-size: 17px; }
       .body { padding: 0 14px 18px; }
     }
 
@@ -736,63 +603,36 @@
 
     <h1>입실 안내</h1>
 
-    <p class="lead">안내실에서 체크인하고 바로 들어가시면 됩니다.</p>
+    <p class="lead">필요한 항목만 펼쳐 보시고, 궁금한 점은 편하게 물어보세요.</p>
 
-    <div class="times" role="group" aria-label="주요 시간">
-      <div class="time">
-        <p class="tl">입실</p>
-        <p class="tv">15:00</p>
-      </div>
-      <div class="time">
-        <p class="tl">퇴실</p>
-        <p class="tv">11:00</p>
-      </div>
-      <div class="time">
-        <p class="tl">셀프바</p>
-        <p class="tv">19~20시</p>
-        <p class="ts">변동</p>
-      </div>
-      <div class="time">
-        <p class="tl">매너타임</p>
-        <p class="tv">22:00</p>
-      </div>
-    </div>
-
-    <div class="addr">
-      <p class="al">주소</p>
-      <p class="av">강원특별자치도 춘천시 남산면 <span class="nw">오양골길 125</span></p>
-      <p class="aph"><span>안내실</span><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a></p>
-      <div class="acts">
-        <a class="btn btn-map" href="https://m.place.naver.com/accommodation/12063254/location" target="_blank" rel="noopener">네이버지도</a>
-        <a class="btn" href="tel:01099778214">전화</a>
-        <a class="btn" href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">톡톡</a>
-      </div>
-    </div>
-
-    <p class="compare-t">어디로 가시나요?</p>
-    <p class="compare-s">헷갈리는 두 곳만 짚어 드려요.</p>
-    <div class="compare">
-      <div class="place">
-        <div class="place-h">
-          <h3>안내실</h3>
+    <div class="info">
+      <div class="times" role="group" aria-label="주요 시간">
+        <div class="time">
+          <p class="tl">입실</p>
+          <p class="tv">15:00</p>
         </div>
-        <div class="items">
-          <span>체크인</span>
-          <span>현장 결제</span>
-          <span>낚싯대 대여</span>
-          <span>택배 수령</span>
+        <div class="time">
+          <p class="tl">퇴실</p>
+          <p class="tv">11:00</p>
+        </div>
+        <div class="time">
+          <p class="tl">셀프바</p>
+          <p class="tv">19~20시</p>
+          <p class="ts">변동</p>
+        </div>
+        <div class="time">
+          <p class="tl">매너타임</p>
+          <p class="tv">22:00</p>
         </div>
       </div>
-      <div class="place">
-        <div class="place-h">
-          <h3>매점</h3>
-          <span class="tag">별도 공간</span>
-        </div>
-        <div class="items">
-          <span>바베큐 세트</span>
-          <span>쿠폰, 리뷰 확인</span>
-          <span>셀프바 (7~8시)</span>
-          <span>장작, 생수, 주류</span>
+
+      <div class="addr">
+        <p class="av">강원특별자치도 춘천시 남산면 <span class="nw">오양골길 125</span></p>
+        <p class="aph"><span>안내실</span><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a></p>
+        <div class="acts">
+          <a class="btn btn-map" href="https://m.place.naver.com/accommodation/12063254/location" target="_blank" rel="noopener">네이버지도</a>
+          <a class="btn" href="tel:01099778214">전화</a>
+          <a class="btn" href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">톡톡</a>
         </div>
       </div>
     </div>
@@ -803,23 +643,12 @@
       <button id="qClear" class="q-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
     </div>
 
-    <nav class="quick" aria-label="자주 찾는 항목">
-      <button type="button" class="qbtn" data-target="d-checkin">입실 순서</button>
-      <button type="button" class="qbtn" data-target="d-bbq">바베큐</button>
-      <button type="button" class="qbtn" data-target="d-shop">셀프바</button>
-      <button type="button" class="qbtn" data-target="d-pool">온수풀</button>
-      <button type="button" class="qbtn" data-target="d-faq">자주 하는 질문</button>
-      <button type="button" class="qbtn" data-target="d-parking">주차</button>
-      <button type="button" class="qbtn" data-target="d-near">관광지</button>
-      <button type="button" class="qbtn" data-target="d-food">맛집</button>
-    </nav>
-
     <p class="empty" id="noResult" aria-live="polite" hidden>찾는 내용이 없습니다. 다른 단어로 한 번 더 검색해 보세요.</p>
 
     <section class="sec">
       <h2><span class="ico">📌</span>공통 입실 안내</h2>
 
-      <details class="searchable" id="d-checkin" open data-keywords="매너타임 도착 체크인 안내실 매점 주차 시간 얼리 레이트 늦게 도착 도어락 열쇠 분리수거 쓰레기 세척실 설거지 바베큐 세트 수령 받는곳 셀프바 낚싯대 체크아웃">
+      <details class="searchable" id="d-checkin" data-keywords="매너타임 도착 체크인 안내실 매점 주차 시간 얼리 레이트 늦게 도착 도어락 열쇠 분리수거 쓰레기 세척실 설거지 바베큐 세트 수령 받는곳 셀프바 낚싯대 체크아웃">
         <summary><span class="ico">🚪</span><span class="label">도착 후 입실 순서</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <div class="steps">
@@ -831,10 +660,10 @@
 
             <div class="step">
               <div class="step-h"><span class="num">02</span><span class="st">안내실에서 체크인</span></div>
-              <p><strong>오후 3시</strong>에 <strong>안내실</strong>에서 체크인해 주세요.</p>
-              <p>도어락이나 열쇠는 따로 없어서 체크인하신 뒤 바로 객실로 들어가시면 됩니다.</p>
-              <p>현장 결제와 낚싯대 대여는 <strong>안내실</strong>에서, 바베큐 세트와 쿠폰, 리뷰 확인은 <strong>매점</strong>에서 드립니다.</p>
-              <p>매점은 안내실과 떨어진 별도 공간입니다. 편하실 때 내려와 말씀해 주세요.</p>
+              <p><strong>오후 3시</strong>에 <strong>안내실</strong>에서 체크인하시면 됩니다. 도어락이나 열쇠는 따로 없습니다.</p>
+              <p>현장 결제와 택배 수령은 <strong>안내실</strong>에서 해 드립니다.</p>
+              <p>낚싯대 대여와 바베큐 세트, 쿠폰과 리뷰 확인은 <strong>매점</strong>에서 챙겨 드립니다.</p>
+              <p>매점은 안내실과 떨어진 별도 공간입니다. 헷갈리시면 편하게 물어보세요.</p>
             </div>
 
             <div class="step">
@@ -1000,7 +829,7 @@
         </div>
       </details>
 
-      <details class="searchable" id="d-valley" data-keywords="계곡 패들보드 카약 낚시 낚싯대 물놀이 수심 101 105 안내실">
+      <details class="searchable" id="d-valley" data-keywords="계곡 패들보드 카약 낚시 낚싯대 대여 물놀이 수심 101 105 매점">
         <summary><span class="ico">🎣</span><span class="label">계곡, 패들보드, 낚시터 안내</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p class="item-t">계곡</p>
@@ -1008,7 +837,7 @@
           <p class="item-t">패들보드와 카약</p>
           <p>투숙객은 패들보드와 카약을 <strong>무료</strong>로 쓰실 수 있습니다. 날씨와 계곡 물 양에 따라 봄부터 가을까지 운영하며, 궂은 날이나 겨울에는 안전상 이용이 어렵습니다.</p>
           <p class="item-t">낚시터</p>
-          <p>낚싯대는 <strong>안내실</strong>에서 <strong>1만 원</strong>에 빌려 드립니다. 입실하실 때 말씀해 주시면 미리 준비해 두겠습니다.</p>
+          <p>낚싯대는 <strong>매점</strong>에서 <strong>1만 원</strong>에 빌려 드립니다.</p>
           <img class="ph" src="images/04-fishing.jpg" alt="브루조아 낚시터" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
           <img class="ph" src="images/02-valley.jpg" alt="브루조아 계곡" loading="lazy" decoding="async" onclick="openZoom(this.src)" />
         </div>
@@ -1306,7 +1135,6 @@
       var details = Array.prototype.slice.call(document.querySelectorAll('details.searchable'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
       var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
-      var quickBtns = Array.prototype.slice.call(document.querySelectorAll('.qbtn'));
       var initialOpen = details.map(function (d) { return d.open; });
 
       function norm(s) {
@@ -1377,18 +1205,6 @@
         input.focus();
       });
 
-      quickBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = document.getElementById(btn.getAttribute('data-target'));
-          if (!target) return;
-          if (input.value) {
-            input.value = '';
-            apply();
-          }
-          target.open = true;
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "628c885bc42742149653a4e369631d0d"}'></script><!-- End Cloudflare Web Analytics -->
