@@ -79,7 +79,7 @@
       display: block;
     }
     h1 {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 28px;
       line-height: 1.2;
       font-weight: 800;
@@ -94,48 +94,51 @@
       color: var(--sub);
     }
 
-    /* 2x2 time tiles */
-    .tiles {
+    /* compact 4-column time summary */
+    .times {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 22px;
-    }
-    .tile {
-      padding: 15px 16px 15px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 18px;
+      padding: 12px 6px 11px;
       border-radius: 20px;
       background: var(--surface);
-      min-width: 0;
     }
-    .tile .tl {
-      font-size: 12.5px;
+    .time {
+      min-width: 0;
+      padding: 0 2px;
+      text-align: center;
+    }
+    .time .tl {
+      font-size: 11.5px;
       font-weight: 650;
-      line-height: 1.4;
+      line-height: 1.35;
       letter-spacing: -0.01em;
       color: var(--sub);
+      white-space: nowrap;
     }
-    .tile .tv {
-      margin-top: 4px;
-      font-size: clamp(24px, 6.6vw, 28px);
+    .time .tv {
+      margin-top: 3px;
+      font-size: clamp(16px, 4.9vw, 19px);
       font-weight: 800;
-      line-height: 1.14;
-      letter-spacing: -0.04em;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .tile .ts {
-      margin-top: 3px;
-      font-size: 11.5px;
-      font-weight: 500;
-      line-height: 1.4;
+    .time .ts {
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 550;
+      line-height: 1.2;
       letter-spacing: -0.005em;
       color: var(--muted);
     }
 
     /* address box + actions */
     .addr {
-      margin-top: 8px;
-      padding: 17px 16px 12px;
+      margin-top: 10px;
+      padding: 16px 16px 14px;
       border-radius: 20px;
       background: var(--surface);
     }
@@ -158,7 +161,7 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 14.5px;
       line-height: 1.4;
     }
@@ -177,7 +180,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 13px;
+      margin-top: 12px;
     }
     .btn {
       display: flex;
@@ -201,10 +204,16 @@
     }
     .btn:active { background: var(--surface-2); }
     .btn:focus-visible { outline: 2px solid #c5cad2; outline-offset: 2px; }
+    .btn-map {
+      background: #3182f6;
+      color: #ffffff;
+    }
+    .btn-map:active { background: #2b74e0; }
+    .btn-map:focus-visible { outline: 2px solid #a9cafc; outline-offset: 2px; }
 
     /* place comparison */
     .compare-t {
-      margin: 30px 2px 0;
+      margin: 26px 2px 0;
       font-size: 18px;
       font-weight: 800;
       line-height: 1.35;
@@ -222,7 +231,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .place {
       padding: 16px 14px 16px;
@@ -268,7 +277,7 @@
     /* search */
     .search {
       position: relative;
-      margin-top: 26px;
+      margin-top: 20px;
     }
     .search input {
       width: 100%;
@@ -676,29 +685,6 @@
       color: var(--sub);
     }
 
-    /* toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translate(-50%, 12px);
-      max-width: calc(100vw - 40px);
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 550;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
     /* zoom modal */
     .modal {
       display: none;
@@ -720,7 +706,9 @@
 
     @media (max-width: 360px) {
       :root { --pad: 16px; }
-      .tile { padding: 14px 13px; }
+      .times { padding: 11px 4px 10px; }
+      .time .tl { font-size: 11px; }
+      .btn { padding: 0 4px; font-size: 13px; }
       summary { padding: 13px 14px; gap: 9px; }
       summary .ico { flex-basis: 32px; width: 32px; height: 32px; border-radius: 10px; font-size: 15px; }
       .body { padding: 0 14px 18px; }
@@ -730,13 +718,11 @@
       :root { --pad: 28px; }
       .page { padding: 56px var(--pad) 112px; }
       h1 { font-size: 32px; }
-      .tile .tv { font-size: 30px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .chev { transition: none; }
       .body { animation: none; }
-      .toast { transition: none; }
       .search input { transition: none; }
     }
   </style>
@@ -752,26 +738,23 @@
 
     <p class="lead">안내실에서 체크인하고 바로 들어가시면 됩니다.</p>
 
-    <div class="tiles">
-      <div class="tile">
+    <div class="times" role="group" aria-label="주요 시간">
+      <div class="time">
         <p class="tl">입실</p>
         <p class="tv">15:00</p>
-        <p class="ts">안내실에서 체크인</p>
       </div>
-      <div class="tile">
+      <div class="time">
         <p class="tl">퇴실</p>
         <p class="tv">11:00</p>
-        <p class="ts">오전 11시까지</p>
       </div>
-      <div class="tile">
+      <div class="time">
         <p class="tl">셀프바</p>
         <p class="tv">19~20시</p>
-        <p class="ts">상황 따라 변동</p>
+        <p class="ts">변동</p>
       </div>
-      <div class="tile">
+      <div class="time">
         <p class="tl">매너타임</p>
         <p class="tv">22:00</p>
-        <p class="ts">조용히 쉬는 시간</p>
       </div>
     </div>
 
@@ -780,7 +763,7 @@
       <p class="av">강원특별자치도 춘천시 남산면 <span class="nw">오양골길 125</span></p>
       <p class="aph"><span>안내실</span><a href="tel:01099778214"><span class="nw">010-9977-8214</span></a></p>
       <div class="acts">
-        <button type="button" class="btn" id="copyAddr">주소 복사</button>
+        <a class="btn btn-map" href="https://m.place.naver.com/accommodation/12063254/location" target="_blank" rel="noopener">네이버지도</a>
         <a class="btn" href="tel:01099778214">전화</a>
         <a class="btn" href="https://talk.naver.com/ct/whyqfq3" target="_blank" rel="noopener">톡톡</a>
       </div>
@@ -1300,8 +1283,6 @@
     <img id="zoomImg" src="" alt="확대 보기" />
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     var modal = document.getElementById('zoomModal');
 
@@ -1407,39 +1388,6 @@
           target.open = true;
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-      });
-
-      var copyBtn = document.getElementById('copyAddr');
-      var toastEl = document.getElementById('toast');
-      var toastTimer;
-
-      function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
-      }
-
-      copyBtn.addEventListener('click', function () {
-        var addr = '강원특별자치도 춘천시 남산면 오양골길 125';
-        function ok() { toast('주소를 복사했습니다'); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = addr;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '0';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); ok(); } catch (e) { toast('주소: ' + addr); }
-          document.body.removeChild(ta);
-        }
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(addr).then(ok).catch(fallback);
-        } else {
-          fallback();
-        }
       });
     })();
   </script>
