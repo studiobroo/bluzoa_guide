@@ -1160,12 +1160,21 @@
       if (!mobile) return;
       btn.addEventListener('click', function (e) {
         e.preventDefault();
+        var start = Date.now();
+        var canceled = false;
+        function cancel() {
+          canceled = true;
+          clearTimeout(timer);
+        }
         var timer = setTimeout(function () {
-          if (!document.hidden) window.location.href = WEB;
-        }, 1000);
+          if (canceled || document.hidden || (Date.now() - start) > 2800) return;
+          window.location.href = WEB;
+        }, 2200);
         document.addEventListener('visibilitychange', function () {
-          if (document.hidden) clearTimeout(timer);
+          if (document.hidden) cancel();
         }, { once: true });
+        window.addEventListener('pagehide', cancel, { once: true });
+        window.addEventListener('blur', cancel, { once: true });
         window.location.href = NMAP;
       });
     })();
